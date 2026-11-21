@@ -5,7 +5,7 @@ from django.core.exceptions import ValidationError
 from django.db.models import Count
 from django.shortcuts import render, redirect, get_object_or_404
 from django.views.decorators.http import require_POST
-
+from django.db import models
 from .forms import (
     SaveResearchItemForm,
     ResearchCollectionForm,
@@ -13,6 +13,7 @@ from .forms import (
     ResearchSearchForm,
 
 )
+
 
 
 from .models import (
@@ -300,3 +301,32 @@ def remove_from_collection_view(request, collection_item_id):
     )
 
     return redirect("research_library:library_home")
+@login_required
+def research_resource_detail_view(request, resource_id):
+
+    resource = get_object_or_404(
+        ResearchResource.objects.select_related("uploaded_by"),
+        id=resource_id
+    )
+
+    related_resources = (
+        ResearchResource.objects
+        .exclude(id=resource.id)
+        .filter(
+            models.Q(title__icontains=resource.title.split()[0])
+            | models.Q(description__icontains=resource.title.split()[0])
+        )
+        .select_related("uploaded_by")
+        .order_by("-created_at")[:5]
+    )
+
+    context = {
+        "resource": resource,
+        "related_resources": related_resources,
+    }
+
+    return render(
+        request,
+        "research_library/resource_detail.html",
+        context
+    )

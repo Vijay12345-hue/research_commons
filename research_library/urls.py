@@ -43,4 +43,9 @@ urlpatterns = [
         views.remove_from_collection_view,
         name="remove_from_collection"
     ),
+    path(
+    "resource/<int:resource_id>/",
+    views.research_resource_detail_view,
+    name="resource_detail"
+    ),
 ]

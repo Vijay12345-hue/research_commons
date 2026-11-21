@@ -1,0 +1,286 @@
+
+{% extends "base.html" %}
+
+{% block title %}Unified Search | Research Commons{% endblock %}
+
+{% block content %}
+<div class="container py-4">
+
+    <h2>Unified Research Search</h2>
+{% if user.is_authenticated and recent_searches %}
+<div class="card border-0 shadow-sm mb-4"
+     style="border-radius: 14px;">
+
+    <div class="card-body p-4">
+
+        <div class="d-flex justify-content-between align-items-center mb-3">
+            <div>
+                <h4 class="mb-1" style="color: #001F5F;">
+                    Recent Searches
+                </h4>
+                <p class="text-muted mb-0">
+                    Your recently explored research topics
+                </p>
+            </div>
+<div class="d-flex align-items-center gap-2">
+
+    <span class="badge rounded-pill"
+          style="background: #AC8500; padding: 9px 13px;">
+        {{ recent_searches|length }} searches
+    </span>
+
+    <form method="POST"
+          action="{% url 'unified_search:clear_history' %}"
+          onsubmit="return confirm('Are you sure you want to clear your search history?');">
+
+        {% csrf_token %}
+
+        <button type="submit"
+                class="btn btn-sm btn-outline-danger"
+                title="Clear search history">
+            &times; Clear Search
+        </button>
+
+    </form>
+
+</div>
+        </div>
+
+        <div class="row g-3">
+            {% for history in recent_searches %}
+            <div class="col-12 col-md-6">
+
+                <a href="{% url 'unified_search:search' %}?q={{ history.query|urlencode }}&type={{ history.category|urlencode }}"
+                   class="text-decoration-none text-dark">
+
+                    <div class="border rounded-3 p-3 h-100"
+                         style="background: #FAF8F2; transition: 0.2s;">
+
+                        <div class="d-flex justify-content-between align-items-start">
+
+                            <div>
+                                <h6 class="mb-2"
+                                    style="color: #001F5F;">
+                                    {{ history.query }}
+                                </h6>
+
+                                <small class="text-muted">
+                                    {{ history.searched_at|date:"d M Y, h:i A" }}
+                                </small>
+                            </div>
+
+                            <span class="badge bg-secondary">
+                                {{ history.category|title }}
+                            </span>
+
+                        </div>
+
+                    </div>
+                </a>
+
+            </div>
+            {% endfor %}
+        </div>
+
+    </div>
+</div>
+
+{% endif %}
+    <p class="text-muted">
+        Search across research resources, discussions, members and topics.
+    </p>
+
+   
+<form method="GET" action="{% url 'unified_search:search' %}"
+      class="card p-3 mb-4">
+
+    <div class="row g-3">
+
+        <div class="col-md-6">
+            <label class="form-label">Search keyword</label>
+            <input type="text"
+                   name="q"
+                   class="form-control"
+                   placeholder="Enter search keyword..."
+                   value="{{ query }}">
+        </div>
+
+        <div class="col-md-6">
+            <label class="form-label">Category</label>
+            <select name="type" class="form-select">
+                <option value="all" {% if category == "all" %}selected{% endif %}>All categories</option>
+                <option value="research" {% if category == "research" %}selected{% endif %}>Research</option>
+                <option value="discussions" {% if category == "discussions" %}selected{% endif %}>Discussions</option>
+                <option value="members" {% if category == "members" %}selected{% endif %}>Members</option>
+                <option value="topics" {% if category == "topics" %}selected{% endif %}>Topics</option>
+            </select>
+        </div>
+
+        <div class="col-md-4">
+            <label class="form-label">Resource type</label>
+            <select name="resource_type" class="form-select">
+                <option value="">All resource types</option>
+                <option value="paper" {% if resource_type == "paper" %}selected{% endif %}>Research Papers</option>
+                <option value="link" {% if resource_type == "link" %}selected{% endif %}>Research Links</option>
+            </select>
+            <small class="text-muted">Applies to Research results.</small>
+        </div>
+
+        <div class="col-md-4">
+            <label class="form-label">From date</label>
+            <input type="date"
+                   name="date_from"
+                   class="form-control"
+                   value="{{ date_from }}">
+        </div>
+
+        <div class="col-md-4">
+            <label class="form-label">To date</label>
+            <input type="date"
+                   name="date_to"
+                   class="form-control"
+                   value="{{ date_to }}">
+        </div>
+
+        <div class="col-12">
+            <button type="submit" class="btn btn-primary">
+                Apply Search Filters
+            </button>
+
+            <a href="{% url 'unified_search:search' %}"
+               class="btn btn-outline-secondary">
+                Clear Filters
+            </a>
+        </div>
+
+    </div>
+</form>
+
+    {% if query %}
+
+        <p class="text-muted">
+            {{ total_results }} result(s) found for
+            <strong>"{{ query }}"</strong>
+        </p>
+
+        {% if category == "all" %}
+
+            {% for result in page_obj %}
+                <div class="card mb-3">
+                    <div class="card-body">
+
+                        <span class="badge bg-secondary text-capitalize">
+                            {{ result.type }}
+                        </span>
+
+                        {% if result.type == "research" %}
+                        <h5 class="mt-2">{{ result.object.title }}</h5>
+
+                        <span class="badge bg-primary">
+                        {{ result.object.get_resource_type_display }}
+                        </span>
+
+                        <p class="mt-2">{{ result.object.description|truncatewords:25 }}</p>
+
+                         <small>
+                         Uploaded by {{ result.object.uploaded_by.username }}
+                        </small>
+
+
+                        {% elif result.type == "discussions" %}
+                            <h5 class="mt-2">{{ result.object.title }}</h5>
+                            <p>{{ result.object.content|truncatewords:25 }}</p>
+                            <small>Posted by {{ result.object.author.username }}</small>
+
+                        {% elif result.type == "members" %}
+                            <h5 class="mt-2">{{ result.object.username }}</h5>
+                            <p>{{ result.object.profile.bio|default:"No biography available."|truncatewords:25 }}</p>
+
+                        {% elif result.type == "topics" %}
+                            <h5 class="mt-2">{{ result.object.name }}</h5>
+                            <p>{{ result.object.description|truncatewords:25 }}</p>
+                        {% endif %}
+
+                        <small class="text-muted">
+                            Relevance: {{ result.relevance|floatformat:2 }}%
+                        </small>
+
+                    </div>
+                </div>
+            {% empty %}
+                <p>No matching results found.</p>
+            {% endfor %}
+
+        {% else %}
+
+            {% for result in page_obj %}
+                <div class="card mb-3">
+                    <div class="card-body">
+
+                        {% if category == "research" %}
+                            <h5>{{ result.title }}</h5>
+                            <p>{{ result.description|truncatewords:25 }}</p>
+                            <small>Uploaded by {{ result.uploaded_by.username }}</small>
+
+                        {% elif category == "discussions" %}
+                            <h5>{{ result.title }}</h5>
+                            <p>{{ result.content|truncatewords:25 }}</p>
+                            <small>Posted by {{ result.author.username }}</small>
+
+                        {% elif category == "members" %}
+                            <h5>{{ result.username }}</h5>
+                            <p>{{ result.profile.bio|default:"No biography available."|truncatewords:25 }}</p>
+
+                        {% elif category == "topics" %}
+                            <h5>{{ result.name }}</h5>
+                            <p>{{ result.description|truncatewords:25 }}</p>
+                        {% endif %}
+
+                    </div>
+                </div>
+            {% empty %}
+                <p>No matching results found.</p>
+            {% endfor %}
+
+        {% endif %}
+
+        {% if page_obj.paginator.num_pages > 1 %}
+            <nav aria-label="Search pagination">
+                <ul class="pagination">
+
+                    {% if page_obj.has_previous %}
+                        <li class="page-item">
+                           <a href="?{{ pagination_query }}&page={{ page_obj.previous_page_number }}"
+                                class="btn btn-outline-primary">
+                            Previous
+                        </a>
+                        </li>
+                    {% endif %}
+
+                    <li class="page-item active">
+                        <span class="page-link">
+                            {{ page_obj.number }} of {{ page_obj.paginator.num_pages }}
+                        </span>
+                    </li>
+
+                    {% if page_obj.has_next %}
+                        <li class="page-item">
+                            <a class="page-link"
+                                href="?{{ pagination_query }}&page={{ page_obj.next_page_number }}">
+                                Next
+                            </a>
+                        </li>
+                    {% endif %}
+
+                </ul>
+            </nav>
+        {% endif %}
+
+    {% else %}
+        <div class="alert alert-info">
+            Enter a keyword to start searching.
+        </div>
+    {% endif %}
+
+</div>
+{% endblock %}

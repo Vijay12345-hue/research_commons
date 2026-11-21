@@ -14,6 +14,7 @@ urlpatterns = [
 
     path("", include("core.urls")),
     path("library/", include("research_library.urls")),
+    path("search/", include("unified_search.urls")),
 ]
 
 
