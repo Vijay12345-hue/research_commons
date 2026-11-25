@@ -18,7 +18,7 @@
 
     <!-- Chanakya University Theme -->
     <link rel="stylesheet"
-          href="{% static 'css/style.css' %}?v=4">
+          href="{% static 'css/style.css' %}?v=8">
 
     {% block extra_css %}{% endblock %}
 </head>
@@ -29,12 +29,12 @@
          SINGLE NAVIGATION BAR
     ================================== -->
 
-    <nav class="navbar navbar-expand-lg main-navbar">
+    <nav class="navbar navbar-expand-xl main-navbar">
 
-        <div class="container">
+        <div class="container-fluid px-3 px-xl-4">
 
             <!-- University Branding -->
-            <a class="navbar-brand d-flex align-items-center"
+            <a class="navbar-brand d-flex align-items-center me-3 flex-shrink-0"
                href="{% url 'home' %}">
 
                 <img src="{% static 'images/chanakya-university.svg' %}"
@@ -45,7 +45,7 @@
 
                 <span class="brand-product">
                     <strong>Research Commons</strong>
-                    <small>Research & Collaboration Portal</small>
+                    <small>Research &amp; Collaboration Portal</small>
                 </span>
 
             </a>
@@ -66,7 +66,7 @@
             <!-- Navigation Links -->
             <div class="collapse navbar-collapse" id="mainNav">
 
-                <ul class="navbar-nav ms-auto gap-lg-3">
+                <ul class="navbar-nav ms-auto align-items-xl-center gap-xl-1">
 
                     <!-- Common Links -->
                     <li class="nav-item">
@@ -76,6 +76,60 @@
                         </a>
                     </li>
 
+                    <!-- Logged-in Members -->
+                    {% if user.is_authenticated %}
+
+                    <li class="nav-item">
+                        <a class="nav-link"
+                            href="{% url 'research_library:library_home' %}">
+                            Library
+                        </a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="{% url 'unified_search:search' %}">
+                            Search
+                        </a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="{% url 'discussions:post_list' %}">
+                            Discussions
+                        </a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="{% url 'trends:dashboard' %}">
+                            Trends
+                        </a>
+                    </li>
+
+                    <!-- Admin Only -->
+                    {% if user.is_staff or user.profile.role == 'admin' %}
+                    <li class="nav-item">
+                        <a class="nav-link"
+                            href="{% url 'institutional_analytics:dashboard' %}">
+                            Analytics
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link"
+                            href="{% url 'admin:index' %}">
+                            Admin
+                        </a>
+                    </li>
+                    {% endif %}
+
+                    <li class="nav-item">
+                        <a class="nav-link"
+                            href="{% url 'accounts:dashboard' %}">
+                            Dashboard
+                        </a>
+                    </li>
+
+                    {% else %}
+
+                    <!-- Visitors -->
                     <li class="nav-item">
                         <a class="nav-link"
                            href="{% url 'home' %}#explore">
@@ -90,47 +144,12 @@
                         </a>
                     </li>
 
-                    <!-- Logged-in Members -->
-                    {% if user.is_authenticated %}
-
-                     <li class="nav-item">
-                        <a class="nav-link"
-                            href="{% url 'accounts:dashboard' %}">
-                            My Dashboard
-                        </a>
-                    </li>
-                    
                     <li class="nav-item">
                         <a class="nav-link"
-                            href="{% url 'research_library:library_home' %}">
-                                My Research Library
+                           href="{% url 'accounts:login' %}">
+                            Login
                         </a>
                     </li>
-                        <!-- Admin Only -->
-                    {% if user.is_staff %}
-                         <li class="nav-item">
-                            <a class="nav-link"
-                                href="{% url 'admin:index' %}">
-                                Admin Dashboard
-                            </a>
-                        </li>
-                    {% endif %}
-                    <li class="nav-item">
-                        <a class="nav-link" href="{% url 'unified_search:search' %}">
-                            Unified Search
-                        </a>
-                    </li>
-
-                    {% else %}
-
-                        <!-- Visitors -->
-                        <li class="nav-item">
-                            <a class="nav-link"
-                               href="{% url 'accounts:login' %}">
-                                Login
-                            </a>
-                        </li>
-                        
 
                     {% endif %}
 
@@ -138,21 +157,15 @@
 
                 <!-- Authentication Button -->
                 {% if user.is_authenticated %}
-                <li class="nav-item">
-                     <a class="nav-link"
-                            href="{% url 'discussions:post_list' %}">
-                            Discussions
-                     </a>
-                 </li>
 
                     <form method="POST"
                           action="{% url 'accounts:logout' %}"
-                          class="ms-lg-3">
+                          class="ms-xl-3 mt-2 mt-xl-0 flex-shrink-0">
 
                         {% csrf_token %}
 
                         <button type="submit"
-                                class="btn btn-gold">
+                                class="btn btn-gold nav-auth-btn">
                             Logout
                         </button>
 
@@ -161,7 +174,7 @@
                 {% else %}
 
                     <a href="{% url 'accounts:register' %}"
-                       class="btn btn-gold ms-lg-3">
+                       class="btn btn-gold nav-auth-btn ms-xl-3 mt-2 mt-xl-0 flex-shrink-0">
                         Join Community
                     </a>
 
@@ -248,8 +261,228 @@
     </footer>
 
 
+    <!-- =================================
+         FLOATING ANIMATED AI ASSISTANT: SUTRA
+    ================================== -->
+    <div id="sutraWidget" class="sutra-widget">
+
+        <!-- Expandable Sutra Assistant Drawer -->
+        <div id="sutraDrawer" class="sutra-drawer" aria-hidden="true">
+            <div class="sutra-drawer-header">
+                <div class="d-flex align-items-center gap-2">
+                    <div class="sutra-avatar-mini">
+                        <svg viewBox="0 0 64 64" width="34" height="34" xmlns="http://www.w3.org/2000/svg">
+                            <circle cx="32" cy="32" r="30" fill="#001F5F" stroke="#D8B84F" stroke-width="2.5"/>
+                            <path d="M18 24 C22 14, 42 14, 46 24" fill="none" stroke="#D8B84F" stroke-width="2.5" stroke-linecap="round"/>
+                            <circle cx="32" cy="14" r="3" fill="#D8B84F"/>
+                            <rect x="18" y="24" width="28" height="20" rx="10" fill="#FAF8F2"/>
+                            <circle class="sutra-eye" cx="26" cy="34" r="3" fill="#001F5F"/>
+                            <circle class="sutra-eye" cx="38" cy="34" r="3" fill="#001F5F"/>
+                            <path d="M27 40 Q32 43 37 40" fill="none" stroke="#AC8500" stroke-width="2" stroke-linecap="round"/>
+                        </svg>
+                    </div>
+                    <div>
+                        <strong class="d-block text-white lh-sm">Sutra</strong>
+                        <small style="color: #D8B84F; font-size: 11px;">Chanakya AI Research Assistant</small>
+                    </div>
+                </div>
+                <div class="d-flex align-items-center gap-2">
+                    {% if user.is_authenticated %}
+                        <a href="{% url 'research_assistant:home' %}" class="btn btn-sm btn-outline-light py-0 px-2" style="font-size: 11px;" title="Open Full View">
+                            Full View &nearr;
+                        </a>
+                    {% endif %}
+                    <button type="button" id="sutraCloseBtn" class="btn-close btn-close-white" aria-label="Close Sutra"></button>
+                </div>
+            </div>
+
+            <div id="sutraMessages" class="sutra-drawer-body">
+                <div class="sutra-msg sutra-msg-bot">
+                    <strong>Namaste! I'm Sutra.</strong><br>
+                    Ask me any research question and I'll synthesize a citation-grounded answer directly from the Chanakya Library &amp; scholarly corpus.
+                </div>
+
+                {% if user.is_authenticated %}
+                    <div class="sutra-quick-chips">
+                        <button type="button" class="sutra-chip" data-q="How is retrieval augmented generation used with large language models?">RAG &amp; LLMs</button>
+                        <button type="button" class="sutra-chip" data-q="What methods are used for cybersecurity intrusion and anomaly detection?">Cybersecurity Anomaly</button>
+                        <button type="button" class="sutra-chip" data-q="How does smart grid optimization integrate renewable energy?">Smart Grids</button>
+                    </div>
+                {% else %}
+                    <div class="sutra-msg sutra-msg-bot text-center">
+                        <p class="mb-2 small">Sign in to ask Sutra research questions with verified paper citations.</p>
+                        <a href="{% url 'accounts:login' %}" class="btn btn-gold btn-sm">Sign In to Ask Sutra</a>
+                    </div>
+                {% endif %}
+            </div>
+
+            {% if user.is_authenticated %}
+                <form id="sutraForm" class="sutra-drawer-footer">
+                    {% csrf_token %}
+                    <input type="text"
+                           id="sutraInput"
+                           class="form-control form-control-sm"
+                           placeholder="Ask Sutra a research question..."
+                           autocomplete="off"
+                           required>
+                    <button type="submit" id="sutraSendBtn" class="btn btn-gold btn-sm px-3">Ask</button>
+                </form>
+            {% endif %}
+        </div>
+
+        <!-- Floating Animated Avatar Launcher Button -->
+        <button type="button"
+                id="sutraLauncher"
+                class="sutra-launcher"
+                aria-label="Open Sutra AI Research Assistant"
+                aria-expanded="false">
+            <span class="sutra-pulse-ring" aria-hidden="true"></span>
+            <span class="sutra-avatar-orb" aria-hidden="true">
+                <svg viewBox="0 0 64 64" width="46" height="46" xmlns="http://www.w3.org/2000/svg">
+                    <defs>
+                        <linearGradient id="sutraBgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                            <stop offset="0%" stop-color="#002B80"/>
+                            <stop offset="100%" stop-color="#001746"/>
+                        </linearGradient>
+                    </defs>
+                    <circle cx="32" cy="32" r="30" fill="url(#sutraBgGrad)" stroke="#D8B84F" stroke-width="2.5"/>
+                    <!-- Scholar Halo / Crown Arc -->
+                    <path class="sutra-halo" d="M17 23 C22 12, 42 12, 47 23" fill="none" stroke="#D8B84F" stroke-width="2.5" stroke-linecap="round"/>
+                    <circle class="sutra-gem" cx="32" cy="13" r="3.2" fill="#D8B84F"/>
+                    <!-- Animated Face Visor -->
+                    <rect x="17" y="24" width="30" height="21" rx="10.5" fill="#FAF8F2"/>
+                    <circle class="sutra-eye" cx="25.5" cy="34" r="3" fill="#001F5F"/>
+                    <circle class="sutra-eye" cx="38.5" cy="34" r="3" fill="#001F5F"/>
+                    <circle cx="26.5" cy="33" r="1" fill="#FFFFFF"/>
+                    <circle cx="39.5" cy="33" r="1" fill="#FFFFFF"/>
+                    <path d="M27 40 Q32 44 37 40" fill="none" stroke="#AC8500" stroke-width="2.2" stroke-linecap="round"/>
+                    <!-- Subtle spark -->
+                    <circle cx="51" cy="15" r="2.2" fill="#D8B84F" opacity="0.9"/>
+                </svg>
+            </span>
+            <span class="sutra-label">
+                <strong>Sutra</strong>
+                <small>AI Assistant</small>
+            </span>
+        </button>
+    </div>
+
     <!-- Bootstrap JavaScript -->
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js">
+    </script>
+
+    <script>
+    (function () {
+        const launcher = document.getElementById("sutraLauncher");
+        const drawer = document.getElementById("sutraDrawer");
+        const closeBtn = document.getElementById("sutraCloseBtn");
+        const form = document.getElementById("sutraForm");
+        const input = document.getElementById("sutraInput");
+        const messages = document.getElementById("sutraMessages");
+        const sendBtn = document.getElementById("sutraSendBtn");
+
+        if (!launcher || !drawer) return;
+
+        function toggleSutra(forceOpen) {
+            const willOpen = typeof forceOpen === "boolean" ? forceOpen : !drawer.classList.contains("open");
+            drawer.classList.toggle("open", willOpen);
+            launcher.classList.toggle("is-open", willOpen);
+            launcher.setAttribute("aria-expanded", String(willOpen));
+            drawer.setAttribute("aria-hidden", String(!willOpen));
+            if (willOpen && input) {
+                setTimeout(() => input.focus(), 200);
+            }
+        }
+
+        launcher.addEventListener("click", () => toggleSutra());
+        if (closeBtn) closeBtn.addEventListener("click", () => toggleSutra(false));
+
+        function escapeHtml(text) {
+            const div = document.createElement("div");
+            div.textContent = text;
+            return div.innerHTML;
+        }
+
+        async function askSutra(question) {
+            if (!question || !messages) return;
+
+            const userBubble = document.createElement("div");
+            userBubble.className = "sutra-msg sutra-msg-user";
+            userBubble.textContent = question;
+            messages.appendChild(userBubble);
+
+            const thinking = document.createElement("div");
+            thinking.className = "sutra-msg sutra-msg-bot sutra-thinking";
+            thinking.innerHTML = '<span>Sutra is searching papers &amp; library passages</span><span class="sutra-dots"><span>.</span><span>.</span><span>.</span></span>';
+            messages.appendChild(thinking);
+            messages.scrollTop = messages.scrollHeight;
+
+            if (sendBtn) sendBtn.disabled = true;
+
+            try {
+                const csrf = form.querySelector('input[name="csrfmiddlewaretoken"]').value;
+                const resp = await fetch("{% url 'research_assistant:api_ask' %}", {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/json",
+                        "X-CSRFToken": csrf
+                    },
+                    body: JSON.stringify({ question })
+                });
+                const data = await resp.json();
+                thinking.remove();
+
+                const botBubble = document.createElement("div");
+                botBubble.className = "sutra-msg sutra-msg-bot";
+
+                if (!resp.ok || data.error) {
+                    botBubble.textContent = data.error || "Sutra could not answer right now. Please try again.";
+                } else {
+                    let citationsHtml = "";
+                    if (data.passages && data.passages.length > 0) {
+                        citationsHtml = '<div class="sutra-citations mt-2 pt-2 border-top"><small class="fw-bold d-block mb-1" style="color:#001F5F;">Sources:</small>' +
+                            data.passages.map(p =>
+                                `<a href="${escapeHtml(p.source_url)}" class="d-block small text-truncate mb-1">[${p.rank}] ${escapeHtml(p.title)}</a>`
+                            ).join("") +
+                            '</div>';
+                    }
+                    botBubble.innerHTML =
+                        `<div style="white-space:pre-line;">${escapeHtml(data.answer)}</div>` +
+                        citationsHtml +
+                        `<div class="mt-2 d-flex justify-content-between align-items-center">` +
+                        `<small class="text-muted">${escapeHtml(data.backend)} &middot; ${data.latency_ms}ms</small>` +
+                        `<a href="{% url 'research_assistant:home' %}?q=${encodeURIComponent(question)}" class="small fw-semibold">Verify passages &rarr;</a>` +
+                        `</div>`;
+                }
+                messages.appendChild(botBubble);
+                messages.scrollTop = messages.scrollHeight;
+            } catch (err) {
+                thinking.remove();
+                const errBubble = document.createElement("div");
+                errBubble.className = "sutra-msg sutra-msg-bot text-danger";
+                errBubble.textContent = "Connection error while reaching Sutra.";
+                messages.appendChild(errBubble);
+            } finally {
+                if (sendBtn) sendBtn.disabled = false;
+            }
+        }
+
+        if (form) {
+            form.addEventListener("submit", function (e) {
+                e.preventDefault();
+                const q = input.value.trim();
+                if (!q) return;
+                input.value = "";
+                askSutra(q);
+            });
+        }
+
+        document.querySelectorAll(".sutra-chip").forEach(chip => {
+            chip.addEventListener("click", function () {
+                askSutra(this.getAttribute("data-q"));
+            });
+        });
+    })();
     </script>
 
     {% block extra_js %}{% endblock %}

@@ -34,3 +34,29 @@ class ResearchEmbedding(models.Model):
 
     def __str__(self):
         return f"Embedding for {self.resource.title}"
+
+
+class DiscussionEmbedding(models.Model):
+    post = models.OneToOneField(
+        "discussions.DiscussionPost",
+        on_delete=models.CASCADE,
+        related_name="semantic_embedding",
+    )
+    embedding = VectorField(dimensions=384)
+    updated_at = models.DateTimeField(auto_now=True)
+
+    def __str__(self):
+        return f"Embedding for post: {self.post.title[:40]}"
+
+
+class ProfileEmbedding(models.Model):
+    profile = models.OneToOneField(
+        "accounts.Profile",
+        on_delete=models.CASCADE,
+        related_name="semantic_embedding",
+    )
+    embedding = VectorField(dimensions=384)
+    updated_at = models.DateTimeField(auto_now=True)
+
+    def __str__(self):
+        return f"Embedding for member: {self.profile.user.username}"

@@ -1,0 +1,225 @@
+{% extends "base.html" %}
+
+{% block title %}Trends & Monitoring | Chanakya Research Commons{% endblock %}
+
+{% block content %}
+<div class="container py-4">
+
+    <div class="d-flex flex-wrap justify-content-between align-items-center mb-4 gap-2">
+        <div>
+            <span class="section-eyebrow">F7 &middot; STREAM MINING, SPIKE ALERTS &amp; ANOMALY DETECTION</span>
+            <h2 style="color: #001F5F;" class="mb-1">Research Trends &amp; Platform Monitoring</h2>
+            <p class="text-muted mb-0">
+                14-day sliding window topic velocity, Count-Min Sketch heavy hitters, Z-score spike alerts, and Isolation Forest spam/anomaly detection.
+            </p>
+        </div>
+        {% if is_admin %}
+            <form method="POST" action="{% url 'trends:recompute' %}">
+                {% csrf_token %}
+                <button type="submit" class="btn btn-gold">Re-run Trend &amp; Anomaly Detectors</button>
+            </form>
+        {% endif %}
+    </div>
+
+    <!-- ACTIVE SPIKE ALERTS -->
+    {% if active_spikes %}
+        <div class="card border-0 shadow-sm mb-4" style="border-left: 5px solid #dc3545 !important; background: #FFF8F8;">
+            <div class="card-body">
+                <h5 class="text-danger mb-2">Active Topic Spike Alerts ({{ active_spikes|length }})</h5>
+                <div class="row g-3">
+                    {% for spike in active_spikes %}
+                        <div class="col-md-4">
+                            <div class="p-3 bg-white border rounded-3 h-100">
+                                <div class="d-flex justify-content-between align-items-center mb-1">
+                                    <strong style="color: #001F5F;">{{ spike.topic.name }}</strong>
+                                    <span class="badge bg-danger">Z = {{ spike.z_score|floatformat:2 }}</span>
+                                </div>
+                                <div class="small text-muted">
+                                    Recent 14d activity: <strong>{{ spike.current_count }}</strong> events
+                                    (baseline avg {{ spike.baseline_mean|floatformat:1 }}) &middot;
+                                    <span class="text-danger fw-bold">+{{ spike.growth_rate|floatformat:0 }}%</span>
+                                </div>
+                                <a href="{% url 'unified_search:search' %}?q={{ spike.topic.name|urlencode }}" class="small d-inline-block mt-2">
+                                    Explore papers &amp; discussions &rarr;
+                                </a>
+                            </div>
+                        </div>
+                    {% endfor %}
+                </div>
+            </div>
+        </div>
+    {% endif %}
+
+    <!-- WEEKLY TREND VELOCITY CHART -->
+    <div class="card border-0 shadow-sm mb-4">
+        <div class="card-body p-4">
+            <h5 style="color: #001F5F;" class="mb-3">Weekly Topic Activity Velocity (Last 12 Weeks)</h5>
+            <div style="height: 320px;">
+                <canvas id="topicVelocityChart"></canvas>
+            </div>
+        </div>
+    </div>
+
+    <!-- SLIDING WINDOW LEADERBOARD -->
+    <div class="card border-0 shadow-sm mb-5">
+        <div class="card-body p-4">
+            <h5 style="color: #001F5F;" class="mb-1">Trending Topics (14-Day Sliding Window vs. Historical Baseline)</h5>
+            <p class="text-muted small mb-3">
+                Compares exact recent counts and Count-Min Sketch (w=256, d=4) stream estimates against the rolling historical baseline.
+            </p>
+            <div class="table-responsive">
+                <table class="table table-hover align-middle mb-0">
+                    <thead>
+                        <tr>
+                            <th>Topic</th>
+                            <th>14d Exact Count</th>
+                            <th>Count-Min Sketch</th>
+                            <th>Baseline Avg</th>
+                            <th>Z-Score</th>
+                            <th>Growth</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for s in snapshots %}
+                            <tr>
+                                <td>
+                                    <a href="{% url 'unified_search:search' %}?q={{ s.topic.name|urlencode }}" class="fw-semibold">
+                                        {{ s.topic.name }}
+                                    </a>
+                                </td>
+                                <td><strong>{{ s.current_count }}</strong></td>
+                                <td><code>{{ s.sketch_estimate }}</code></td>
+                                <td>{{ s.baseline_mean|floatformat:1 }} &plusmn; {{ s.baseline_std|floatformat:1 }}</td>
+                                <td><strong>{{ s.z_score|floatformat:2 }}</strong></td>
+                                <td>
+                                    {% if s.growth_rate > 0 %}
+                                        <span class="text-success">+{{ s.growth_rate|floatformat:1 }}%</span>
+                                    {% else %}
+                                        <span class="text-muted">{{ s.growth_rate|floatformat:1 }}%</span>
+                                    {% endif %}
+                                </td>
+                                <td>
+                                    {% if s.is_spike %}
+                                        <span class="badge bg-danger">SPIKE ALERT</span>
+                                    {% elif s.z_score >= 1.0 %}
+                                        <span class="badge bg-warning text-dark">Rising</span>
+                                    {% else %}
+                                        <span class="badge bg-secondary">Steady</span>
+                                    {% endif %}
+                                </td>
+                            </tr>
+                        {% empty %}
+                            <tr><td colspan="7" class="text-muted text-center py-3">No trend data computed yet.</td></tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <!-- ADMIN MONITORING: SPAM & ABNORMAL ACTIVITY FLAGS -->
+    {% if is_admin %}
+        <div class="card border-0 shadow-sm mb-4" style="border-top: 4px solid #001F5F !important;">
+            <div class="card-body p-4">
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                    <div>
+                        <h4 style="color: #001F5F;" class="mb-0">Admin Monitoring: Spam &amp; Abnormal Activity Flags</h4>
+                        <small class="text-muted">Detected via scikit-learn Isolation Forest + behavioral burst/duplicate detectors</small>
+                    </div>
+                    <span class="badge bg-danger fs-6">{{ open_flags_count }} Open Flag(s)</span>
+                </div>
+
+                <div class="table-responsive">
+                    <table class="table table-hover align-middle mb-0">
+                        <thead>
+                            <tr>
+                                <th>Member</th>
+                                <th>Flag Type</th>
+                                <th>Severity</th>
+                                <th>Anomaly Score</th>
+                                <th>Behavioral Evidence</th>
+                                <th>Status</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for flag in anomaly_flags %}
+                                <tr>
+                                    <td>
+                                        <strong>{{ flag.user.username }}</strong>
+                                        <small class="text-muted d-block">
+                                            {% if flag.user.profile and flag.user.profile.department %}
+                                                {{ flag.user.profile.department.name }}
+                                            {% endif %}
+                                        </small>
+                                    </td>
+                                    <td>{{ flag.flag_type }}</td>
+                                    <td>
+                                        {% if flag.severity == "high" %}
+                                            <span class="badge bg-danger">High</span>
+                                        {% elif flag.severity == "medium" %}
+                                            <span class="badge bg-warning text-dark">Medium</span>
+                                        {% else %}
+                                            <span class="badge bg-info text-dark">Low</span>
+                                        {% endif %}
+                                    </td>
+                                    <td><strong>{{ flag.anomaly_score|floatformat:3 }}</strong></td>
+                                    <td class="small">{{ flag.reason }}</td>
+                                    <td>
+                                        <span class="badge {% if flag.status == 'open' %}bg-danger{% elif flag.status == 'reviewed' %}bg-success{% else %}bg-secondary{% endif %}">
+                                            {{ flag.get_status_display }}
+                                        </span>
+                                    </td>
+                                    <td>
+                                        <form method="POST" action="{% url 'trends:update_flag_status' flag.id %}" class="d-flex gap-1">
+                                            {% csrf_token %}
+                                            <button name="status" value="reviewed" class="btn btn-sm btn-outline-success py-0">Review</button>
+                                            <button name="status" value="dismissed" class="btn btn-sm btn-outline-secondary py-0">Dismiss</button>
+                                        </form>
+                                    </td>
+                                </tr>
+                            {% empty %}
+                                <tr><td colspan="7" class="text-muted text-center py-3">No spam or abnormal accounts flagged.</td></tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    {% endif %}
+
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
+<script>
+    const weeklyData = {{ weekly_series_json|safe }};
+    const palette = ["#001F5F", "#AC8500", "#C53030", "#2B6CB0", "#2F855A", "#6B46C1"];
+
+    if (weeklyData.labels && weeklyData.datasets.length > 0) {
+        new Chart(document.getElementById("topicVelocityChart"), {
+            type: "line",
+            data: {
+                labels: weeklyData.labels,
+                datasets: weeklyData.datasets.map((ds, idx) => ({
+                    label: ds.topic,
+                    data: ds.counts,
+                    borderColor: palette[idx % palette.length],
+                    backgroundColor: palette[idx % palette.length] + "22",
+                    borderWidth: 2.5,
+                    tension: 0.3,
+                    fill: false,
+                }))
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: { legend: { position: "bottom" } },
+                scales: { y: { beginAtZero: true, title: { display: true, text: "Events / Week" } } }
+            }
+        });
+    }
+</script>
+{% endblock %}

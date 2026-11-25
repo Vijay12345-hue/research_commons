@@ -28,7 +28,7 @@ SECRET_KEY = os.getenv("DJANGO_SECRET_KEY")
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = True
 
-ALLOWED_HOSTS = []
+ALLOWED_HOSTS = os.getenv("DJANGO_ALLOWED_HOSTS", "127.0.0.1,localhost").split(",")
 
 
 # Application definition
@@ -162,3 +162,12 @@ MINIO_ACCESS_KEY = os.getenv("MINIO_ACCESS_KEY")
 MINIO_SECRET_KEY = os.getenv("MINIO_SECRET_KEY")
 MINIO_BUCKET = os.getenv("MINIO_BUCKET", "research-commons")
 MINIO_SECURE = os.getenv("MINIO_SECURE", "false").lower() == "true"
+
+# Analytics Data Warehouse (Parquet + DuckDB) & Evaluation Directories
+WAREHOUSE_DIR = BASE_DIR / "warehouse"
+EVALUATION_DIR = BASE_DIR / "evaluation"
+
+# F8 Research Assistant (optional local Ollama LLM with automatic extractive RAG fallback)
+OLLAMA_URL = os.getenv("OLLAMA_URL", "http://127.0.0.1:11434")
+OLLAMA_MODEL = os.getenv("OLLAMA_MODEL", "llama3.2:3b")
+OLLAMA_TIMEOUT = int(os.getenv("OLLAMA_TIMEOUT", "15"))

@@ -1,284 +1,271 @@
-
 {% extends "base.html" %}
 
-{% block title %}Unified Search | Research Commons{% endblock %}
+{% block title %}Unified Search | Chanakya Research Commons{% endblock %}
 
 {% block content %}
 <div class="container py-4">
 
-    <h2>Unified Research Search</h2>
-{% if user.is_authenticated and recent_searches %}
-<div class="card border-0 shadow-sm mb-4"
-     style="border-radius: 14px;">
+    <div class="mb-4">
+        <span class="section-eyebrow">F5 &middot; FEDERATED SEMANTIC &amp; KEYWORD DISCOVERY</span>
+        <h2 style="color: #001F5F;">Unified Research Search</h2>
+        <p class="text-muted mb-0">
+            Search one topic and inspect four live panels in a single view: deduplicated external scholarly papers (ranked with citation PageRank), the Chanakya University Library, university researchers, and platform discussions.
+        </p>
+    </div>
 
-    <div class="card-body p-4">
-
-        <div class="d-flex justify-content-between align-items-center mb-3">
-            <div>
-                <h4 class="mb-1" style="color: #001F5F;">
-                    Recent Searches
-                </h4>
-                <p class="text-muted mb-0">
-                    Your recently explored research topics
-                </p>
+    <!-- Search Form -->
+    <form method="GET" action="{% url 'unified_search:search' %}" class="card border-0 shadow-sm p-4 mb-4" style="border-top: 4px solid #AC8500 !important;">
+        <div class="row g-3">
+            <div class="col-md-5">
+                <label class="form-label">Research Topic or Question</label>
+                <input type="text"
+                       name="q"
+                       class="form-control"
+                       placeholder="e.g., graph neural networks, anomaly detection, CRISPR genomics..."
+                       value="{{ query }}">
             </div>
-<div class="d-flex align-items-center gap-2">
 
-    <span class="badge rounded-pill"
-          style="background: #AC8500; padding: 9px 13px;">
-        {{ recent_searches|length }} searches
-    </span>
+            <div class="col-md-3">
+                <label class="form-label">Ranking Mode</label>
+                <select name="mode" class="form-select">
+                    <option value="hybrid" {% if mode == "hybrid" %}selected{% endif %}>Hybrid + Citation PageRank</option>
+                    <option value="semantic" {% if mode == "semantic" %}selected{% endif %}>Semantic Only (pgvector)</option>
+                    <option value="keyword" {% if mode == "keyword" %}selected{% endif %}>Keyword Only (Postgres FTS)</option>
+                </select>
+            </div>
 
-    <form method="POST"
-          action="{% url 'unified_search:clear_history' %}"
-          onsubmit="return confirm('Are you sure you want to clear your search history?');">
+            <div class="col-md-2">
+                <label class="form-label">Panel Focus</label>
+                <select name="type" class="form-select">
+                    <option value="all" {% if panel == "all" %}selected{% endif %}>All 4 Panels</option>
+                    <option value="external" {% if panel == "external" %}selected{% endif %}>External Sources</option>
+                    <option value="library" {% if panel == "library" %}selected{% endif %}>Chanakya Library</option>
+                    <option value="members" {% if panel == "members" %}selected{% endif %}>University Members</option>
+                    <option value="discussions" {% if panel == "discussions" %}selected{% endif %}>Posts &amp; Discussions</option>
+                </select>
+            </div>
 
-        {% csrf_token %}
-
-        <button type="submit"
-                class="btn btn-sm btn-outline-danger"
-                title="Clear search history">
-            &times; Clear Search
-        </button>
-
+            <div class="col-md-2 d-flex align-items-end">
+                <button type="submit" class="btn btn-gold w-100">Search</button>
+            </div>
+        </div>
     </form>
 
-</div>
-        </div>
-
-        <div class="row g-3">
+    {% if user.is_authenticated and recent_searches %}
+        <div class="mb-4 d-flex flex-wrap align-items-center gap-2">
+            <small class="text-muted fw-semibold me-1">Recent:</small>
             {% for history in recent_searches %}
-            <div class="col-12 col-md-6">
-
-                <a href="{% url 'unified_search:search' %}?q={{ history.query|urlencode }}&type={{ history.category|urlencode }}"
-                   class="text-decoration-none text-dark">
-
-                    <div class="border rounded-3 p-3 h-100"
-                         style="background: #FAF8F2; transition: 0.2s;">
-
-                        <div class="d-flex justify-content-between align-items-start">
-
-                            <div>
-                                <h6 class="mb-2"
-                                    style="color: #001F5F;">
-                                    {{ history.query }}
-                                </h6>
-
-                                <small class="text-muted">
-                                    {{ history.searched_at|date:"d M Y, h:i A" }}
-                                </small>
-                            </div>
-
-                            <span class="badge bg-secondary">
-                                {{ history.category|title }}
-                            </span>
-
-                        </div>
-
-                    </div>
+                <a href="{% url 'unified_search:search' %}?q={{ history.query|urlencode }}&mode={{ mode }}"
+                   class="badge rounded-pill text-decoration-none border"
+                   style="background: #FAF8F2; color: #001F5F; padding: 7px 12px;">
+                    {{ history.query }}
                 </a>
-
-            </div>
             {% endfor %}
+            <form method="POST" action="{% url 'unified_search:clear_history' %}" class="ms-auto">
+                {% csrf_token %}
+                <button type="submit" class="btn btn-link btn-sm text-danger p-0">Clear History</button>
+            </form>
         </div>
-
-    </div>
-</div>
-
-{% endif %}
-    <p class="text-muted">
-        Search across research resources, discussions, members and topics.
-    </p>
-
-   
-<form method="GET" action="{% url 'unified_search:search' %}"
-      class="card p-3 mb-4">
-
-    <div class="row g-3">
-
-        <div class="col-md-6">
-            <label class="form-label">Search keyword</label>
-            <input type="text"
-                   name="q"
-                   class="form-control"
-                   placeholder="Enter search keyword..."
-                   value="{{ query }}">
-        </div>
-
-        <div class="col-md-6">
-            <label class="form-label">Category</label>
-            <select name="type" class="form-select">
-                <option value="all" {% if category == "all" %}selected{% endif %}>All categories</option>
-                <option value="research" {% if category == "research" %}selected{% endif %}>Research</option>
-                <option value="discussions" {% if category == "discussions" %}selected{% endif %}>Discussions</option>
-                <option value="members" {% if category == "members" %}selected{% endif %}>Members</option>
-                <option value="topics" {% if category == "topics" %}selected{% endif %}>Topics</option>
-            </select>
-        </div>
-
-        <div class="col-md-4">
-            <label class="form-label">Resource type</label>
-            <select name="resource_type" class="form-select">
-                <option value="">All resource types</option>
-                <option value="paper" {% if resource_type == "paper" %}selected{% endif %}>Research Papers</option>
-                <option value="link" {% if resource_type == "link" %}selected{% endif %}>Research Links</option>
-            </select>
-            <small class="text-muted">Applies to Research results.</small>
-        </div>
-
-        <div class="col-md-4">
-            <label class="form-label">From date</label>
-            <input type="date"
-                   name="date_from"
-                   class="form-control"
-                   value="{{ date_from }}">
-        </div>
-
-        <div class="col-md-4">
-            <label class="form-label">To date</label>
-            <input type="date"
-                   name="date_to"
-                   class="form-control"
-                   value="{{ date_to }}">
-        </div>
-
-        <div class="col-12">
-            <button type="submit" class="btn btn-primary">
-                Apply Search Filters
-            </button>
-
-            <a href="{% url 'unified_search:search' %}"
-               class="btn btn-outline-secondary">
-                Clear Filters
-            </a>
-        </div>
-
-    </div>
-</form>
+    {% endif %}
 
     {% if query %}
+        <div class="alert alert-light border d-flex flex-wrap justify-content-between align-items-center mb-4">
+            <div>
+                Showing <strong>{{ total_results }}</strong> results for <strong>"{{ query }}"</strong>
+                using <span class="badge" style="background: #001F5F;">{{ mode|upper }}</span>
+            </div>
+            <div class="small text-muted">
+                External: <strong>{{ external_results|length }}</strong> &middot;
+                Library: <strong>{{ library_results|length }}</strong> &middot;
+                Members: <strong>{{ member_results|length }}</strong> &middot;
+                Discussions: <strong>{{ discussion_results|length }}</strong>
+            </div>
+        </div>
 
-        <p class="text-muted">
-            {{ total_results }} result(s) found for
-            <strong>"{{ query }}"</strong>
-        </p>
+        <div class="row g-4">
 
-        {% if category == "all" %}
-
-            {% for result in page_obj %}
-                <div class="card mb-3">
+            <!-- PANEL 1: EXTERNAL SCHOLARLY SOURCES -->
+            {% if panel == "all" or panel == "external" %}
+            <div class="{% if panel == 'all' %}col-lg-6{% else %}col-12{% endif %}">
+                <div class="card border-0 shadow-sm h-100">
+                    <div class="card-header d-flex justify-content-between align-items-center" style="background: #001F5F; color: white;">
+                        <strong>1. External Scholarly Sources (Deduplicated)</strong>
+                        <span class="badge bg-warning text-dark">{{ external_results|length }}</span>
+                    </div>
                     <div class="card-body">
+                        {% for paper in external_results %}
+                            <div class="border-bottom pb-3 mb-3">
+                                <div class="d-flex flex-wrap gap-1 mb-1">
+                                    {% for src in paper.sources %}
+                                        <span class="badge" style="background: #001F5F;">{{ src }}</span>
+                                    {% endfor %}
+                                    {% if paper.publication_year %}
+                                        <span class="badge bg-light text-dark border">{{ paper.publication_year }}</span>
+                                    {% endif %}
+                                    <span class="badge" style="background: #AC8500;">PR: {{ paper.pagerank_score|floatformat:2 }}</span>
+                                    <span class="badge bg-secondary">{{ paper.citation_count }} cites</span>
+                                    {% if paper.library_resource_id %}
+                                        <span class="badge bg-success">In Chanakya Library</span>
+                                    {% endif %}
+                                </div>
 
-                        <span class="badge bg-secondary text-capitalize">
-                            {{ result.type }}
-                        </span>
+                                <h6 class="mb-1">
+                                    <a href="{% url 'papers:detail' paper.id %}" style="color: #001F5F;">
+                                        {{ paper.title }}
+                                    </a>
+                                </h6>
+                                <small class="text-muted d-block mb-1">{{ paper.authors_display }}</small>
+                                <p class="small text-muted mb-2">{{ paper.abstract|truncatewords:26 }}</p>
 
-                        {% if result.type == "research" %}
-                        <h5 class="mt-2">{{ result.object.title }}</h5>
-
-                        <span class="badge bg-primary">
-                        {{ result.object.get_resource_type_display }}
-                        </span>
-
-                        <p class="mt-2">{{ result.object.description|truncatewords:25 }}</p>
-
-                         <small>
-                         Uploaded by {{ result.object.uploaded_by.username }}
-                        </small>
-
-
-                        {% elif result.type == "discussions" %}
-                            <h5 class="mt-2">{{ result.object.title }}</h5>
-                            <p>{{ result.object.content|truncatewords:25 }}</p>
-                            <small>Posted by {{ result.object.author.username }}</small>
-
-                        {% elif result.type == "members" %}
-                            <h5 class="mt-2">{{ result.object.username }}</h5>
-                            <p>{{ result.object.profile.bio|default:"No biography available."|truncatewords:25 }}</p>
-
-                        {% elif result.type == "topics" %}
-                            <h5 class="mt-2">{{ result.object.name }}</h5>
-                            <p>{{ result.object.description|truncatewords:25 }}</p>
-                        {% endif %}
-
-                        <small class="text-muted">
-                            Relevance: {{ result.relevance|floatformat:2 }}%
-                        </small>
-
+                                <div class="d-flex flex-wrap gap-2 align-items-center">
+                                    <a href="{% url 'papers:detail' paper.id %}" class="btn btn-outline-primary btn-sm">Details</a>
+                                    {% if user.is_authenticated %}
+                                        <form method="POST" action="{% url 'papers:save_to_library' paper.id %}" class="d-inline">
+                                            {% csrf_token %}
+                                            <input type="hidden" name="next" value="{{ request.get_full_path }}">
+                                            <button type="submit" class="btn btn-sm btn-gold py-1 px-2">
+                                                {% if paper.library_resource_id in saved_resource_ids %}Saved{% else %}+ Save to Library{% endif %}
+                                            </button>
+                                        </form>
+                                    {% endif %}
+                                    <small class="text-muted ms-auto">Score: {{ paper.relevance|floatformat:3 }}</small>
+                                </div>
+                            </div>
+                        {% empty %}
+                            <p class="text-muted mb-0">No matching external scholarly papers found.</p>
+                        {% endfor %}
                     </div>
                 </div>
-            {% empty %}
-                <p>No matching results found.</p>
-            {% endfor %}
+            </div>
+            {% endif %}
 
-        {% else %}
-
-            {% for result in page_obj %}
-                <div class="card mb-3">
+            <!-- PANEL 2: CHANAKYA UNIVERSITY LIBRARY -->
+            {% if panel == "all" or panel == "library" %}
+            <div class="{% if panel == 'all' %}col-lg-6{% else %}col-12{% endif %}">
+                <div class="card border-0 shadow-sm h-100">
+                    <div class="card-header d-flex justify-content-between align-items-center" style="background: #AC8500; color: white;">
+                        <strong>2. Saved in Chanakya Library</strong>
+                        <span class="badge bg-light text-dark">{{ library_results|length }}</span>
+                    </div>
                     <div class="card-body">
-
-                        {% if category == "research" %}
-                            <h5>{{ result.title }}</h5>
-                            <p>{{ result.description|truncatewords:25 }}</p>
-                            <small>Uploaded by {{ result.uploaded_by.username }}</small>
-
-                        {% elif category == "discussions" %}
-                            <h5>{{ result.title }}</h5>
-                            <p>{{ result.content|truncatewords:25 }}</p>
-                            <small>Posted by {{ result.author.username }}</small>
-
-                        {% elif category == "members" %}
-                            <h5>{{ result.username }}</h5>
-                            <p>{{ result.profile.bio|default:"No biography available."|truncatewords:25 }}</p>
-
-                        {% elif category == "topics" %}
-                            <h5>{{ result.name }}</h5>
-                            <p>{{ result.description|truncatewords:25 }}</p>
-                        {% endif %}
-
+                        {% for res in library_results %}
+                            <div class="border-bottom pb-3 mb-3">
+                                <div class="d-flex gap-2 mb-1">
+                                    <span class="badge bg-primary">{{ res.get_resource_type_display }}</span>
+                                    <span class="badge bg-success">Saved by {{ res.member_save_count }} member(s)</span>
+                                </div>
+                                <h6 class="mb-1">
+                                    <a href="{% url 'research_library:resource_detail' res.id %}" style="color: #001F5F;">
+                                        {{ res.title }}
+                                    </a>
+                                </h6>
+                                <p class="small text-muted mb-2">{{ res.description|truncatewords:24|default:"No description available." }}</p>
+                                <div class="d-flex justify-content-between align-items-center">
+                                    <a href="{% url 'research_library:resource_detail' res.id %}" class="btn btn-outline-primary btn-sm">
+                                        Open Library Item
+                                    </a>
+                                    <small class="text-muted">Score: {{ res.relevance|floatformat:3 }}</small>
+                                </div>
+                            </div>
+                        {% empty %}
+                            <p class="text-muted mb-0">No matching items saved in the Chanakya Library yet.</p>
+                        {% endfor %}
                     </div>
                 </div>
-            {% empty %}
-                <p>No matching results found.</p>
-            {% endfor %}
+            </div>
+            {% endif %}
 
-        {% endif %}
+            <!-- PANEL 3: UNIVERSITY MEMBERS -->
+            {% if panel == "all" or panel == "members" %}
+            <div class="{% if panel == 'all' %}col-lg-6{% else %}col-12{% endif %}">
+                <div class="card border-0 shadow-sm h-100">
+                    <div class="card-header d-flex justify-content-between align-items-center" style="background: #1B3B7B; color: white;">
+                        <strong>3. University Members Working in This Area</strong>
+                        <span class="badge bg-light text-dark">{{ member_results|length }}</span>
+                    </div>
+                    <div class="card-body">
+                        {% for m in member_results %}
+                            <div class="border-bottom pb-3 mb-3">
+                                <div class="d-flex justify-content-between align-items-start">
+                                    <div>
+                                        <h6 class="mb-0" style="color: #001F5F;">
+                                            {{ m.get_full_name|default:m.username }}
+                                            <span class="badge bg-secondary ms-1">{{ m.profile.get_role_display }}</span>
+                                        </h6>
+                                        <small class="text-muted">
+                                            {% if m.profile.department %}{{ m.profile.department.name }}{% endif %}
+                                        </small>
+                                    </div>
+                                    {% if user.is_authenticated and user.id != m.id %}
+                                        <form method="POST" action="{% url 'accounts:toggle_follow' m.id %}">
+                                            {% csrf_token %}
+                                            <button type="submit" class="btn btn-sm {% if m.id in followed_ids %}btn-outline-secondary{% else %}btn-outline-primary{% endif %}">
+                                                {% if m.id in followed_ids %}Following{% else %}+ Follow{% endif %}
+                                            </button>
+                                        </form>
+                                    {% endif %}
+                                </div>
+                                <p class="small text-muted mt-2 mb-1">
+                                    <strong>Interests:</strong> {{ m.profile.research_interests|truncatewords:18|default:"Not listed" }}
+                                </p>
+                                <div>
+                                    {% for t in m.profile.topics.all|slice:":4" %}
+                                        <span class="topic-badge me-1">{{ t.name }}</span>
+                                    {% endfor %}
+                                </div>
+                            </div>
+                        {% empty %}
+                            <p class="text-muted mb-0">No matching university members found for this topic.</p>
+                        {% endfor %}
+                    </div>
+                </div>
+            </div>
+            {% endif %}
 
-        {% if page_obj.paginator.num_pages > 1 %}
-            <nav aria-label="Search pagination">
-                <ul class="pagination">
+            <!-- PANEL 4: POSTS & DISCUSSIONS -->
+            {% if panel == "all" or panel == "discussions" %}
+            <div class="{% if panel == 'all' %}col-lg-6{% else %}col-12{% endif %}">
+                <div class="card border-0 shadow-sm h-100">
+                    <div class="card-header d-flex justify-content-between align-items-center" style="background: #2C5282; color: white;">
+                        <strong>4. Related Posts &amp; Discussions</strong>
+                        <span class="badge bg-light text-dark">{{ discussion_results|length }}</span>
+                    </div>
+                    <div class="card-body">
+                        {% for post in discussion_results %}
+                            <div class="border-bottom pb-3 mb-3">
+                                <h6 class="mb-1" style="color: #001F5F;">{{ post.title }}</h6>
+                                <p class="small text-muted mb-2">{{ post.content|truncatewords:25 }}</p>
+                                <div class="d-flex flex-wrap gap-2 align-items-center small text-muted">
+                                    <span>By <strong>{{ post.author.get_full_name|default:post.author.username }}</strong></span>
+                                    <span>&middot; {{ post.upvote_total }} upvotes</span>
+                                    <span>&middot; {{ post.comment_total }} comments</span>
+                                    <a href="{% url 'discussions:post_list' %}" class="ms-auto">View in Discussions &rarr;</a>
+                                </div>
+                                <div class="mt-1">
+                                    {% for tag in post.tags.all %}
+                                        <span class="topic-badge me-1">{{ tag.name }}</span>
+                                    {% endfor %}
+                                </div>
+                            </div>
+                        {% empty %}
+                            <p class="text-muted mb-0">No related discussions found yet.</p>
+                        {% endfor %}
+                    </div>
+                </div>
+            </div>
+            {% endif %}
 
-                    {% if page_obj.has_previous %}
-                        <li class="page-item">
-                           <a href="?{{ pagination_query }}&page={{ page_obj.previous_page_number }}"
-                                class="btn btn-outline-primary">
-                            Previous
-                        </a>
-                        </li>
-                    {% endif %}
-
-                    <li class="page-item active">
-                        <span class="page-link">
-                            {{ page_obj.number }} of {{ page_obj.paginator.num_pages }}
-                        </span>
-                    </li>
-
-                    {% if page_obj.has_next %}
-                        <li class="page-item">
-                            <a class="page-link"
-                                href="?{{ pagination_query }}&page={{ page_obj.next_page_number }}">
-                                Next
-                            </a>
-                        </li>
-                    {% endif %}
-
-                </ul>
-            </nav>
-        {% endif %}
-
+        </div>
     {% else %}
-        <div class="alert alert-info">
-            Enter a keyword to start searching.
+        <div class="card border-0 shadow-sm p-4 text-center">
+            <h5 style="color: #001F5F;">Explore Chanakya Research in One Place</h5>
+            <p class="text-muted mb-3">Try searching a research topic to see all four panels populated with semantic + lexical + PageRank results:</p>
+            <div class="d-flex flex-wrap justify-content-center gap-2">
+                <a href="?q=machine+learning+anomaly+detection&mode=hybrid" class="btn btn-outline-primary btn-sm">machine learning anomaly detection</a>
+                <a href="?q=retrieval+augmented+generation&mode=hybrid" class="btn btn-outline-primary btn-sm">retrieval augmented generation</a>
+                <a href="?q=renewable+energy+smart+grid&mode=hybrid" class="btn btn-outline-primary btn-sm">renewable energy smart grid</a>
+                <a href="?q=CRISPR+genomics+bioinformatics&mode=hybrid" class="btn btn-outline-primary btn-sm">CRISPR genomics bioinformatics</a>
+            </div>
         </div>
     {% endif %}
 

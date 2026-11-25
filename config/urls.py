@@ -14,7 +14,11 @@ urlpatterns = [
 
     path("", include("core.urls")),
     path("library/", include("research_library.urls")),
+    path("papers/", include("papers.urls")),
     path("search/", include("unified_search.urls")),
+    path("trends/", include("trends.urls")),
+    path("assistant/", include("research_assistant.urls")),
+    path("analytics/", include("institutional_analytics.urls")),
 ]
 
 

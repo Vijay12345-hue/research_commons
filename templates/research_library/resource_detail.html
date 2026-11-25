@@ -64,12 +64,12 @@
             </div>
         </div>
 
-        <h4 class="mb-3" style="color: #001F5F;">
-            Related Research
+        <h4 class="mb-2" style="color: #001F5F;">
+            Members Who Saved This Also Saved
         </h4>
 
         <p class="text-muted">
-            Explore other research resources with similar keywords.
+            Discovered via FP-Growth association rules over Chanakya University member libraries and semantic similarity.
         </p>
 
         <div class="row g-3">
@@ -79,6 +79,22 @@
                 <div class="col-md-6">
                     <div class="card shadow-sm h-100">
                         <div class="card-body">
+
+                            <div class="d-flex flex-wrap gap-1 mb-2">
+                                <span class="badge" style="background: #001F5F;">
+                                    {{ related.also_saved_method|default:"Co-saved" }}
+                                </span>
+                                {% if related.co_save_count %}
+                                    <span class="badge bg-success">
+                                        {{ related.co_save_count }} co-saves
+                                    </span>
+                                {% endif %}
+                                {% if related.rule_lift %}
+                                    <span class="badge" style="background: #AC8500;">
+                                        Lift {{ related.rule_lift }}x &middot; Conf {{ related.rule_confidence }}%
+                                    </span>
+                                {% endif %}
+                            </div>
 
                             <h5>{{ related.title }}</h5>
 
@@ -102,7 +118,7 @@
             {% empty %}
 
                 <p class="text-muted">
-                    No related research resources found yet.
+                    No co-saved research resources found yet.
                 </p>
 
             {% endfor %}

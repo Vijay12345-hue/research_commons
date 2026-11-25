@@ -46,7 +46,7 @@ def _library_context(user):
                 distinct=True
             )
         )
-        .order_by("-member_save_count", "-created_at")
+        .order_by("-member_save_count", "-created_at")[:40]
     )
 
     collections = (
@@ -305,24 +305,30 @@ def remove_from_collection_view(request, collection_item_id):
 def research_resource_detail_view(request, resource_id):
 
     resource = get_object_or_404(
-        ResearchResource.objects.select_related("uploaded_by"),
+        ResearchResource.objects.select_related("uploaded_by").annotate(
+            member_save_count=Count("saves__user", distinct=True)
+        ),
         id=resource_id
     )
 
-    related_resources = (
-        ResearchResource.objects
-        .exclude(id=resource.id)
-        .filter(
-            models.Q(title__icontains=resource.title.split()[0])
-            | models.Q(description__icontains=resource.title.split()[0])
-        )
-        .select_related("uploaded_by")
-        .order_by("-created_at")[:5]
+    from recommendations.services import get_also_saved_resources
+    from trends.models import ActivityEvent
+
+    ActivityEvent.objects.create(
+        user=request.user,
+        event_type="view",
+        resource=resource,
+    )
+
+    also_saved_resources = get_also_saved_resources(
+        resource=resource,
+        user=request.user,
+        limit=6,
     )
 
     context = {
         "resource": resource,
-        "related_resources": related_resources,
+        "related_resources": also_saved_resources,
     }
 
     return render(

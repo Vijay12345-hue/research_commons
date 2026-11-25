@@ -1,183 +1,130 @@
-
-from django.core.paginator import Paginator
-from django.shortcuts import render
+from django.contrib.auth.decorators import login_required
+from django.shortcuts import redirect, render
 from django.utils.dateparse import parse_date
 
-from django.contrib.auth.decorators import login_required
-from django.shortcuts import redirect
+from accounts.models import MemberFollow, Topic
+from research_library.models import SavedResearchItem
+from trends.models import ActivityEvent
 
 from .models import SearchHistory
-
-
 from .search_service import (
-    search_research,
     search_discussions,
+    search_external_papers,
     search_members,
-    search_topics,
+    search_research,
 )
 
 
 def unified_search_view(request):
     query = request.GET.get("q", "").strip()
-    category = request.GET.get("type", "all").strip().lower()
-
-    resource_type = request.GET.get("resource_type", "").strip()
+    panel = request.GET.get("type", "all").strip().lower()
+    mode = request.GET.get("mode", "hybrid").strip().lower()
     date_from = request.GET.get("date_from", "").strip()
     date_to = request.GET.get("date_to", "").strip()
 
-    valid_categories = {
-        "all", "research", "discussions", "members", "topics"
-    }
+    valid_panels = {"all", "external", "library", "members", "discussions"}
+    if panel not in valid_panels:
+        panel = "all"
 
-    if category not in valid_categories:
-        category = "all"
-
-    valid_resource_types = {"paper", "link"}
-
-    if resource_type not in valid_resource_types:
-        resource_type = ""
+    valid_modes = {"hybrid", "semantic", "keyword"}
+    if mode not in valid_modes:
+        mode = "hybrid"
 
     start_date = parse_date(date_from) if date_from else None
     end_date = parse_date(date_to) if date_to else None
 
-    results = {
-        "research": [],
-        "discussions": [],
-        "members": [],
-        "topics": [],
-    }
+    external_results = []
+    library_results = []
+    member_results = []
+    discussion_results = []
 
     if query:
         if request.user.is_authenticated:
             SearchHistory.objects.create(
                 user=request.user,
                 query=query,
-                category=category,
+                category=panel,
             )
-        if category in ("all", "research"):
-            results["research"] = search_research(query)
+            matched_topic = Topic.objects.filter(name__icontains=query.split()[0]).first()
+            ActivityEvent.objects.create(
+                user=request.user,
+                event_type="search",
+                topic=matched_topic,
+                query_text=query[:255],
+                metadata={"mode": mode, "panel": panel},
+            )
 
-            if resource_type:
-                results["research"] = results["research"].filter(
-                    resource_type=resource_type
-                )
+        per_panel_limit = 8 if panel == "all" else 25
 
-        if category in ("all", "discussions"):
-            results["discussions"] = search_discussions(query)
+        if panel in ("all", "external"):
+            qs = search_external_papers(query, mode=mode, limit=per_panel_limit * 2)
+            external_results = list(qs)
+            if start_date:
+                external_results = [p for p in external_results if p.published_date and p.published_date >= start_date]
+            if end_date:
+                external_results = [p for p in external_results if p.published_date and p.published_date <= end_date]
+            external_results = external_results[:per_panel_limit]
 
-        if category in ("all", "members"):
-            results["members"] = search_members(query)
+        if panel in ("all", "library"):
+            qs = search_research(query, mode=mode, limit=per_panel_limit * 2)
+            library_results = list(qs)
+            if start_date:
+                library_results = [r for r in library_results if r.created_at.date() >= start_date]
+            if end_date:
+                library_results = [r for r in library_results if r.created_at.date() <= end_date]
+            library_results = library_results[:per_panel_limit]
 
-        if category in ("all", "topics"):
-            results["topics"] = search_topics(query)
+        if panel in ("all", "members"):
+            member_results = list(search_members(query, mode=mode, limit=per_panel_limit))
 
-        if start_date:
-            results["research"] = results["research"].filter(
-                created_at__date__gte=start_date
-            ) if category in ("all", "research") else results["research"]
+        if panel in ("all", "discussions"):
+            qs = search_discussions(query, mode=mode, limit=per_panel_limit * 2)
+            discussion_results = list(qs)
+            if start_date:
+                discussion_results = [d for d in discussion_results if d.created_at.date() >= start_date]
+            if end_date:
+                discussion_results = [d for d in discussion_results if d.created_at.date() <= end_date]
+            discussion_results = discussion_results[:per_panel_limit]
 
-            results["discussions"] = results["discussions"].filter(
-                created_at__date__gte=start_date
-            ) if category in ("all", "discussions") else results["discussions"]
-
-            results["topics"] = results["topics"].filter(
-                created_at__date__gte=start_date
-            ) if category in ("all", "topics") else results["topics"]
-
-            results["members"] = results["members"].filter(
-                date_joined__date__gte=start_date
-            ) if category in ("all", "members") else results["members"]
-
-        if end_date:
-            results["research"] = results["research"].filter(
-                created_at__date__lte=end_date
-            ) if category in ("all", "research") else results["research"]
-
-            results["discussions"] = results["discussions"].filter(
-                created_at__date__lte=end_date
-            ) if category in ("all", "discussions") else results["discussions"]
-
-            results["topics"] = results["topics"].filter(
-                created_at__date__lte=end_date
-            ) if category in ("all", "topics") else results["topics"]
-
-            results["members"] = results["members"].filter(
-                date_joined__date__lte=end_date
-            ) if category in ("all", "members") else results["members"]
-
-    total_results = sum(len(items) for items in results.values())
-
-    if category == "all":
-        combined_results = []
-
-        for result_type, items in results.items():
-            for item in items:
-                created_at = getattr(item, "created_at", None)
-
-                if result_type == "members":
-                    created_at = getattr(item, "date_joined", None)
-
-                combined_results.append({
-                    "type": result_type,
-                    "object": item,
-                    "relevance": round(
-                        float(item.relevance or 0) * 100, 2
-                    ),
-                    "sort_date": (
-                        created_at.timestamp() if created_at else 0
-                    ),
-                })
-
-        combined_results.sort(
-            key=lambda result: (
-                result["relevance"],
-                result["sort_date"],
-            ),
-            reverse=True,
-        )
-
-        paginator = Paginator(combined_results, 10)
-
-    else:
-        paginator = Paginator(results[category], 10)
-
-    page_obj = paginator.get_page(request.GET.get("page", 1))
-    pagination_params = request.GET.copy()
-    pagination_params.pop("page", None)
-    pagination_query = pagination_params.urlencode()
+    total_results = (
+        len(external_results)
+        + len(library_results)
+        + len(member_results)
+        + len(discussion_results)
+    )
 
     recent_searches = []
-
+    followed_ids = set()
+    saved_resource_ids = set()
     if request.user.is_authenticated:
-        recent_searches = SearchHistory.objects.filter(
-            user=request.user
-        )[:5]
-    
+        recent_searches = SearchHistory.objects.filter(user=request.user)[:5]
+        followed_ids = set(
+            MemberFollow.objects.filter(follower=request.user).values_list("followed_id", flat=True)
+        )
+        saved_resource_ids = set(
+            SavedResearchItem.objects.filter(user=request.user).values_list("resource_id", flat=True)
+        )
 
     context = {
         "query": query,
-        "category": category,
-        "results": results,
-        "total_results": total_results,
-        "page_obj": page_obj,
-        "resource_type": resource_type,
+        "panel": panel,
+        "mode": mode,
         "date_from": date_from,
         "date_to": date_to,
+        "external_results": external_results,
+        "library_results": library_results,
+        "member_results": member_results,
+        "discussion_results": discussion_results,
+        "total_results": total_results,
         "recent_searches": recent_searches,
-        "pagination_query": pagination_query,
+        "followed_ids": followed_ids,
+        "saved_resource_ids": saved_resource_ids,
     }
+    return render(request, "unified_search/search_results.html", context)
 
-    return render(
-        request,
-        "unified_search/search_results.html",
-        context,
-    )
 
 @login_required
 def clear_search_history(request):
     if request.method == "POST":
-        SearchHistory.objects.filter(
-            user=request.user
-        ).delete()
-
+        SearchHistory.objects.filter(user=request.user).delete()
     return redirect("unified_search:search")

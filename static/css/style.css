@@ -36,6 +36,7 @@ body {
     background-color: var(--cu-ivory);
     color: var(--cu-text);
     line-height: 1.7;
+    overflow-x: hidden;
 }
 
 h1, h2, h3, h4, h5 {
@@ -53,23 +54,30 @@ a {
 
 .main-navbar {
     background-color: var(--cu-white);
-    padding: 13px 0;
+    padding: 10px 0;
     border-bottom: 3px solid var(--cu-gold);
     box-shadow: 0 3px 12px rgba(0, 31, 95, 0.06);
 }
 
 .main-navbar .navbar-brand {
     color: var(--cu-navy);
-    font-size: 21px;
+    font-size: 19px;
     font-weight: 700;
 }
 
 .main-navbar .nav-link {
     color: var(--cu-navy);
-    font-size: 15px;
+    font-size: 14px;
     font-weight: 600;
-    padding: 12px 15px !important;
+    padding: 8px 10px !important;
+    white-space: nowrap;
     transition: 0.25s;
+}
+
+.main-navbar .nav-auth-btn {
+    padding: 8px 18px;
+    font-size: 14px;
+    white-space: nowrap;
 }
 
 .main-navbar .nav-link:hover,
@@ -100,14 +108,14 @@ a {
 /* Logo */
 
 .university-logo {
-    height: 55px;
+    height: 44px;
     width: auto;
-    max-width: 210px;
+    max-width: 165px;
     object-fit: contain;
 }
 
 .brand-divider {
-    height: 42px;
+    height: 36px;
     width: 1px;
     background-color: var(--cu-gold);
     margin: 0 10px;
@@ -122,14 +130,16 @@ a {
 .brand-product strong {
     color: var(--cu-navy);
     font-family: Georgia, serif;
-    font-size: 19px;
+    font-size: 17px;
+    white-space: nowrap;
 }
 
 .brand-product small {
     color: var(--cu-muted);
-    font-size: 10px;
-    letter-spacing: 1px;
+    font-size: 9px;
+    letter-spacing: 0.8px;
     text-transform: uppercase;
+    white-space: nowrap;
 }
 
 /* =========================================
@@ -137,18 +147,58 @@ a {
 ========================================= */
 
 .hero-section {
-    background:
+    background-image:
         linear-gradient(
-            115deg,
-            rgba(0, 23, 70, 0.98),
-            rgba(0, 31, 95, 0.94)
-        );
+            135deg,
+            rgba(0, 23, 70, 0.52),
+            rgba(0, 31, 95, 0.34),
+            rgba(0, 23, 70, 0.55)
+        ),
+        var(--hero-bg-image, url("../images/chanakya-campus.jpg"));
+    background-size: cover;
+    background-position: center 42%;
+    background-repeat: no-repeat;
 
     color: var(--cu-white);
-    padding: 110px 20px 120px;
+    padding: 82px 20px 92px;
     position: relative;
     overflow: hidden;
     text-align: center;
+}
+
+.hero-section::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(
+        circle at 50% 45%,
+        rgba(0, 31, 95, 0.14) 0%,
+        rgba(0, 18, 56, 0.42) 100%
+    );
+    backdrop-filter: blur(1.5px);
+    -webkit-backdrop-filter: blur(1.5px);
+    pointer-events: none;
+    z-index: 1;
+}
+
+/* Frosted navy glassmorphism hero container */
+.hero-glass-card {
+    max-width: 840px;
+    padding: 46px 38px 42px;
+    background: linear-gradient(
+        135deg,
+        rgba(0, 27, 82, 0.50) 0%,
+        rgba(0, 39, 112, 0.34) 55%,
+        rgba(0, 23, 70, 0.48) 100%
+    );
+    backdrop-filter: blur(12px) saturate(140%);
+    -webkit-backdrop-filter: blur(12px) saturate(140%);
+    border: 1px solid rgba(255, 255, 255, 0.28);
+    border-top: 1.5px solid rgba(216, 184, 79, 0.55);
+    border-radius: 22px;
+    box-shadow:
+        0 24px 60px rgba(0, 15, 48, 0.38),
+        inset 0 1px 0 rgba(255, 255, 255, 0.24);
 }
 
 /* Gold decorative line */
@@ -162,6 +212,7 @@ a {
     width: 130px;
     height: 5px;
     background-color: var(--cu-gold);
+    z-index: 2;
 }
 
 .hero-label {
@@ -169,22 +220,25 @@ a {
     font-size: 13px;
     letter-spacing: 3px;
     font-weight: 700;
+    text-shadow: 0 2px 8px rgba(0, 15, 48, 0.5);
 }
 
 .hero-title {
     color: var(--cu-white);
     font-family: Georgia, serif;
-    font-size: clamp(38px, 6vw, 66px);
+    font-size: clamp(36px, 5.5vw, 62px);
     font-weight: 600;
-    line-height: 1.17;
+    line-height: 1.15;
+    text-shadow: 0 4px 18px rgba(0, 15, 48, 0.45);
 }
 
 .hero-description {
-    max-width: 720px;
-    margin: 20px auto;
-    color: #E3E8F2;
+    max-width: 680px;
+    margin: 18px auto;
+    color: #F2F5FB;
     font-size: 17px;
-    line-height: 1.9;
+    line-height: 1.8;
+    text-shadow: 0 1px 10px rgba(0, 15, 48, 0.45);
 }
 
 .hero-accent {
@@ -197,12 +251,15 @@ a {
 
 .search-box {
     display: flex;
-    max-width: 680px;
+    max-width: 660px;
     margin: auto;
     padding: 8px;
-    background-color: white;
-    border: 2px solid var(--cu-gold);
-    border-radius: 4px;
+    background-color: rgba(255, 255, 255, 0.92);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    border: 2px solid var(--cu-gold-light);
+    border-radius: 10px;
+    box-shadow: 0 12px 30px rgba(0, 15, 48, 0.25);
     gap: 8px;
 }
 
@@ -334,6 +391,22 @@ a {
 .feature-card p {
     color: var(--cu-muted);
     line-height: 1.8;
+}
+
+.feature-card-link {
+    color: inherit !important;
+    cursor: pointer;
+}
+
+.feature-card-cta {
+    color: var(--cu-gold);
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.3px;
+}
+
+.feature-card-link:hover .feature-card-cta {
+    color: var(--cu-navy);
 }
 
 /* =========================================
@@ -508,7 +581,12 @@ a:not(.btn):not(.navbar-brand):hover {
 @media (max-width: 768px) {
 
     .hero-section {
-        padding: 75px 18px 90px;
+        padding: 55px 14px 65px;
+    }
+
+    .hero-glass-card {
+        padding: 30px 20px 28px;
+        border-radius: 16px;
     }
 
     .hero-title {
@@ -1233,5 +1311,253 @@ textarea:focus {
 
     .recent-search-card {
         padding: 16px;
+    }
+}
+
+/* =========================================
+   FLOATING ANIMATED AI ASSISTANT: SUTRA
+========================================= */
+
+.sutra-widget {
+    position: fixed;
+    right: 24px;
+    bottom: 24px;
+    z-index: 1080;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+}
+
+.sutra-launcher {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 16px 8px 8px;
+    border-radius: 999px;
+    border: 2px solid var(--cu-gold-light);
+    background: linear-gradient(135deg, #001F5F 0%, #002D85 100%);
+    color: #FFFFFF;
+    box-shadow: 0 10px 28px rgba(0, 31, 95, 0.35);
+    cursor: pointer;
+    animation: sutraFloat 3.4s ease-in-out infinite;
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.sutra-launcher:hover {
+    transform: translateY(-4px) scale(1.04);
+    box-shadow: 0 14px 34px rgba(172, 133, 0, 0.42);
+}
+
+.sutra-launcher.is-open {
+    animation: none;
+    transform: scale(0.96);
+}
+
+.sutra-pulse-ring {
+    position: absolute;
+    inset: -5px;
+    border-radius: 999px;
+    border: 2px solid rgba(216, 184, 79, 0.65);
+    pointer-events: none;
+    animation: sutraPulse 2.4s ease-out infinite;
+}
+
+.sutra-avatar-orb {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.sutra-launcher:hover .sutra-avatar-orb {
+    transform: rotate(-8deg) scale(1.08);
+}
+
+.sutra-eye {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: sutraBlink 4.6s ease-in-out infinite;
+}
+
+.sutra-gem {
+    animation: sutraGlow 2s ease-in-out infinite alternate;
+}
+
+.sutra-label {
+    display: flex;
+    flex-direction: column;
+    text-align: left;
+    line-height: 1.15;
+}
+
+.sutra-label strong {
+    font-family: Georgia, serif;
+    font-size: 16px;
+    color: #FFFFFF;
+    letter-spacing: 0.4px;
+}
+
+.sutra-label small {
+    font-size: 10px;
+    color: var(--cu-gold-light);
+    text-transform: uppercase;
+    letter-spacing: 0.9px;
+}
+
+/* Expandable Sutra Chat Drawer */
+.sutra-drawer {
+    width: 380px;
+    max-width: calc(100vw - 32px);
+    background: #FFFFFF;
+    border: 1px solid var(--cu-border);
+    border-radius: 16px;
+    box-shadow: 0 18px 48px rgba(0, 23, 70, 0.25);
+    margin-bottom: 14px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(18px) scale(0.92);
+    transform-origin: bottom right;
+    transition: opacity 0.25s ease, transform 0.28s cubic-bezier(0.34, 1.45, 0.64, 1), visibility 0.25s;
+}
+
+.sutra-drawer.open {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0) scale(1);
+}
+
+.sutra-drawer-header {
+    background: linear-gradient(120deg, #001746 0%, #00297A 100%);
+    padding: 13px 16px;
+    border-bottom: 3px solid var(--cu-gold);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.sutra-drawer-body {
+    padding: 14px;
+    background: var(--cu-ivory);
+    max-height: 360px;
+    min-height: 200px;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.sutra-msg {
+    padding: 10px 13px;
+    border-radius: 12px;
+    font-size: 13.5px;
+    line-height: 1.55;
+    max-width: 92%;
+}
+
+.sutra-msg-bot {
+    background: #FFFFFF;
+    border: 1px solid var(--cu-border);
+    color: var(--cu-text);
+    align-self: flex-start;
+    border-bottom-left-radius: 4px;
+}
+
+.sutra-msg-user {
+    background: var(--cu-navy);
+    color: #FFFFFF;
+    align-self: flex-end;
+    border-bottom-right-radius: 4px;
+}
+
+.sutra-quick-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+
+.sutra-chip {
+    background: #FFFFFF;
+    border: 1px solid var(--cu-gold);
+    color: var(--cu-navy);
+    border-radius: 999px;
+    padding: 4px 11px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s, color 0.2s;
+}
+
+.sutra-chip:hover {
+    background: var(--cu-gold);
+    color: #FFFFFF;
+}
+
+.sutra-drawer-footer {
+    padding: 10px 12px;
+    background: #FFFFFF;
+    border-top: 1px solid var(--cu-border);
+    display: flex;
+    gap: 8px;
+}
+
+.sutra-dots span {
+    animation: sutraDot 1.2s infinite;
+    font-weight: 700;
+}
+.sutra-dots span:nth-child(2) { animation-delay: 0.2s; }
+.sutra-dots span:nth-child(3) { animation-delay: 0.4s; }
+
+.sutra-avatar-badge {
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #F5F0DF;
+    border: 2px solid var(--cu-gold);
+    flex-shrink: 0;
+    animation: sutraFloat 3.6s ease-in-out infinite;
+}
+
+@keyframes sutraFloat {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-6px); }
+}
+
+@keyframes sutraPulse {
+    0% { opacity: 0.75; transform: scale(1); }
+    100% { opacity: 0; transform: scale(1.16); }
+}
+
+@keyframes sutraBlink {
+    0%, 44%, 50%, 100% { transform: scaleY(1); }
+    47% { transform: scaleY(0.12); }
+}
+
+@keyframes sutraGlow {
+    from { opacity: 0.65; }
+    to { opacity: 1; }
+}
+
+@keyframes sutraDot {
+    0%, 80%, 100% { opacity: 0.2; }
+    40% { opacity: 1; }
+}
+
+@media (max-width: 576px) {
+    .sutra-widget {
+        right: 14px;
+        bottom: 14px;
+    }
+    .sutra-drawer {
+        width: calc(100vw - 28px);
     }
 }

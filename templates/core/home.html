@@ -1,109 +1,171 @@
 
 {% extends "base.html" %}
+{% load static %}
 
 {% block title %}Home | Research Commons{% endblock %}
 
 {% block content %}
 
 <!-- Hero section -->
-<section class="hero-section">
-    <div class="container text-center">
+<section class="hero-section" style="--hero-bg-image: url('{% static 'images/chanakya-campus.jpg' %}');">
+    <div class="container text-center position-relative" style="z-index: 2;">
+        <div class="hero-glass-card mx-auto">
 
-        <span class="hero-label">
-            CHANAKYA UNIVERSITY RESEARCH NETWORK
-        </span>
+            <span class="hero-label">
+                CHANAKYA UNIVERSITY RESEARCH NETWORK
+            </span>
 
-        <h1 class="hero-title mt-4">
-            Discover Research.<br>
-            Connect Ideas.
-        </h1>
+            <h1 class="hero-title mt-3">
+                Discover Research.<br>
+                Connect Ideas.
+            </h1>
 
-        <p class="hero-description mt-3">
-            A collaborative platform where students, faculty
-            and researchers discover papers, share knowledge
-            and connect with fellow researchers.
-        </p>
+            <p class="hero-description mt-3">
+                A collaborative platform where students, faculty
+                and researchers discover papers, share knowledge
+                and connect with fellow researchers.
+            </p>
 
-        <form class="search-box mx-auto mt-5"
-              method="get"
-              action="{% url 'home' %}">
+            <form class="search-box mx-auto mt-4"
+                  method="get"
+                  action="{% url 'unified_search:search' %}">
 
-            <input type="text"
-                   name="q"
-                   class="form-control"
-                   placeholder="Search research topics, papers or people..."
-                   aria-label="Search research">
+                <input type="text"
+                       name="q"
+                       class="form-control"
+                       placeholder="Search research topics, papers or people..."
+                       aria-label="Search research">
 
-            <button type="submit" class="btn search-btn">
-                Search
-            </button>
+                <button type="submit" class="btn search-btn">
+                    Search
+                </button>
 
-        </form>
+            </form>
 
-        <p class="search-hint mt-3">
-            Explore research across different departments
-        </p>
+            <p class="search-hint mt-3 mb-0">
+                Explore research across different departments
+            </p>
 
+        </div>
     </div>
 </section>
 
 
-<!-- Four main features -->
+<!-- Platform Directory -->
 <section id="explore" class="container py-5">
 
     <div class="text-center mb-5">
         <h2 class="section-title">Explore Research Commons</h2>
 
         <p class="text-secondary">
-            Everything you need to discover and collaborate
-            on academic research.
+            Click any module below to jump straight into that section of the platform.
         </p>
     </div>
 
-    <div class="row g-4">
+    <div class="row g-4 justify-content-center">
 
         <div class="col-md-6 col-lg-3">
-            <div class="feature-card h-100">
-                <div class="feature-icon">📚</div>
-                <h5>Research Library</h5>
-                <p>
-                    Save, organize and explore research papers
-                    and academic articles.
-                </p>
-            </div>
+            <a href="{% url 'research_library:library_home' %}" class="feature-card-link d-block h-100 text-decoration-none">
+                <div class="feature-card h-100 d-flex flex-column">
+                    <div class="feature-icon">📚</div>
+                    <h5>Research Library</h5>
+                    <p class="mb-3">
+                        Save, organize and explore research papers, DOIs, arXiv IDs and collections.
+                    </p>
+                    <span class="feature-card-cta mt-auto">Open Library &rarr;</span>
+                </div>
+            </a>
         </div>
 
         <div class="col-md-6 col-lg-3">
-            <div class="feature-card h-100">
-                <div class="feature-icon">👥</div>
-                <h5>Find Researchers</h5>
-                <p>
-                    Discover students, faculty and researchers
-                    with similar interests.
-                </p>
-            </div>
+            <a href="{% url 'accounts:members' %}" class="feature-card-link d-block h-100 text-decoration-none">
+                <div class="feature-card h-100 d-flex flex-column">
+                    <div class="feature-icon">👥</div>
+                    <h5>Find Researchers</h5>
+                    <p class="mb-3">
+                        Discover students, faculty and researchers across Chanakya departments.
+                    </p>
+                    <span class="feature-card-cta mt-auto">Browse Members &rarr;</span>
+                </div>
+            </a>
         </div>
 
         <div class="col-md-6 col-lg-3">
-            <div class="feature-card h-100">
-                <div class="feature-icon">💬</div>
-                <h5>Discussions</h5>
-                <p>
-                    Share research ideas, discuss problems
-                    and collaborate with others.
-                </p>
-            </div>
+            <a href="{% url 'discussions:post_list' %}" class="feature-card-link d-block h-100 text-decoration-none">
+                <div class="feature-card h-100 d-flex flex-column">
+                    <div class="feature-icon">💬</div>
+                    <h5>Discussions</h5>
+                    <p class="mb-3">
+                        Share research ideas, attach library papers, reply and upvote posts.
+                    </p>
+                    <span class="feature-card-cta mt-auto">Open Discussions &rarr;</span>
+                </div>
+            </a>
         </div>
 
         <div class="col-md-6 col-lg-3">
-            <div class="feature-card h-100">
-                <div class="feature-icon">🧠</div>
-                <h5>Smart Discovery</h5>
-                <p>
-                    Discover related research through
-                    intelligent search and recommendations.
-                </p>
-            </div>
+            <a href="{% url 'unified_search:search' %}" class="feature-card-link d-block h-100 text-decoration-none">
+                <div class="feature-card h-100 d-flex flex-column">
+                    <div class="feature-icon">🧠</div>
+                    <h5>Smart Discovery</h5>
+                    <p class="mb-3">
+                        4-panel unified hybrid + semantic search with deduplication and PageRank.
+                    </p>
+                    <span class="feature-card-cta mt-auto">Open Unified Search &rarr;</span>
+                </div>
+            </a>
+        </div>
+
+        <div class="col-md-6 col-lg-4">
+            <a href="{% url 'trends:dashboard' %}" class="feature-card-link d-block h-100 text-decoration-none">
+                <div class="feature-card h-100 d-flex flex-column">
+                    <div class="feature-icon">📈</div>
+                    <h5>Trends &amp; Alerts</h5>
+                    <p class="mb-3">
+                        Track hot research topics, sliding-window spikes and platform monitoring.
+                    </p>
+                    <span class="feature-card-cta mt-auto">View Trends &rarr;</span>
+                </div>
+            </a>
+        </div>
+
+        <div class="col-md-6 col-lg-4">
+            <a href="{% url 'accounts:dashboard' %}" class="feature-card-link d-block h-100 text-decoration-none">
+                <div class="feature-card h-100 d-flex flex-column">
+                    <div class="feature-icon">✨</div>
+                    <h5>Recommendations</h5>
+                    <p class="mb-3">
+                        Personalized paper &amp; collaborator recommendations on your dashboard.
+                    </p>
+                    <span class="feature-card-cta mt-auto">Go to Dashboard &rarr;</span>
+                </div>
+            </a>
+        </div>
+
+        <div class="col-md-6 col-lg-4">
+            {% if user.is_authenticated and user.is_staff or user.is_authenticated and user.profile.role == 'admin' %}
+                <a href="{% url 'institutional_analytics:dashboard' %}" class="feature-card-link d-block h-100 text-decoration-none">
+                    <div class="feature-card h-100 d-flex flex-column">
+                        <div class="feature-icon">📊</div>
+                        <h5>Institutional Analytics</h5>
+                        <p class="mb-3">
+                            DuckDB star-schema OLAP dashboard, cross-dept matrix &amp; benchmarks.
+                        </p>
+                        <span class="feature-card-cta mt-auto">Open Analytics &rarr;</span>
+                    </div>
+                </a>
+            {% else %}
+                <a href="{% url 'accounts:profile_edit' %}" class="feature-card-link d-block h-100 text-decoration-none">
+                    <div class="feature-card h-100 d-flex flex-column">
+                        <div class="feature-icon">🎓</div>
+                        <h5>Research Profile</h5>
+                        <p class="mb-3">
+                            Update your department, research interests, topics and publication links.
+                        </p>
+                        <span class="feature-card-cta mt-auto">Edit Profile &rarr;</span>
+                    </div>
+                </a>
+            {% endif %}
         </div>
 
     </div>
@@ -137,9 +199,16 @@
         Connect with researchers and explore new ideas.
     </p>
 
-    <p class="small text-secondary">
-        Member registration will be available in the next development stage.
-    </p>
+    <div class="d-flex flex-wrap justify-content-center gap-2 mt-4">
+        {% if user.is_authenticated %}
+            <a href="{% url 'unified_search:search' %}" class="btn btn-gold">Open Unified Search</a>
+            <a href="{% url 'research_assistant:home' %}" class="btn btn-primary">Ask Sutra AI</a>
+            <a href="{% url 'trends:dashboard' %}" class="btn btn-outline-primary">Explore Research Trends</a>
+        {% else %}
+            <a href="{% url 'accounts:register' %}" class="btn btn-gold">Join Research Commons</a>
+            <a href="{% url 'unified_search:search' %}" class="btn btn-outline-primary">Try Unified Search</a>
+        {% endif %}
+    </div>
 
 </section>
 

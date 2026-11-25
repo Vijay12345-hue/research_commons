@@ -1,0 +1,136 @@
+{
+  "f5_search": {
+    "Keyword FTS (Baseline)": {
+      "queries_tested": 24,
+      "precision_at_5": 0.2417,
+      "precision_at_10": 0.2292,
+      "recall_at_10": 0.0917,
+      "mrr": 0.365,
+      "ndcg_at_10": 0.2246
+    },
+    "Semantic Only (pgvector)": {
+      "queries_tested": 24,
+      "precision_at_5": 0.3417,
+      "precision_at_10": 0.2917,
+      "recall_at_10": 0.1167,
+      "mrr": 0.5904,
+      "ndcg_at_10": 0.3251
+    },
+    "Hybrid (Lexical+Semantic)": {
+      "queries_tested": 24,
+      "precision_at_5": 0.3333,
+      "precision_at_10": 0.275,
+      "recall_at_10": 0.11,
+      "mrr": 0.5316,
+      "ndcg_at_10": 0.302
+    },
+    "Hybrid + PageRank (Ours)": {
+      "queries_tested": 24,
+      "precision_at_5": 0.4417,
+      "precision_at_10": 0.3792,
+      "recall_at_10": 0.1517,
+      "mrr": 0.7122,
+      "ndcg_at_10": 0.4168
+    }
+  },
+  "f5_deduplication": {
+    "Exact DOI/arXiv (Baseline)": {
+      "tp": 10,
+      "fp": 0,
+      "fn": 30,
+      "precision": 1.0,
+      "recall": 0.25,
+      "f1": 0.4
+    },
+    "MinHash + LSH + Author ER (Ours)": {
+      "tp": 39,
+      "fp": 0,
+      "fn": 1,
+      "precision": 1.0,
+      "recall": 0.975,
+      "f1": 0.9873,
+      "exact_canonical_accuracy": 0.975
+    }
+  },
+  "f6_recommendations": {
+    "Popularity (Baseline)": {
+      "users_evaluated": 54,
+      "precision_at_5": 0.1037,
+      "recall_at_10": 0.2077,
+      "hit_rate_at_10": 0.6667,
+      "ndcg_at_10": 0.1763
+    },
+    "Content-Based (Embeddings)": {
+      "users_evaluated": 54,
+      "precision_at_5": 0.0407,
+      "recall_at_10": 0.0883,
+      "hit_rate_at_10": 0.3704,
+      "ndcg_at_10": 0.0616
+    },
+    "Collaborative Filtering": {
+      "users_evaluated": 54,
+      "precision_at_5": 0.2333,
+      "recall_at_10": 0.3698,
+      "hit_rate_at_10": 0.9259,
+      "ndcg_at_10": 0.3236
+    },
+    "Hybrid Content+CF+FP-Growth (Ours)": {
+      "users_evaluated": 54,
+      "precision_at_5": 0.2667,
+      "recall_at_10": 0.4244,
+      "hit_rate_at_10": 0.9815,
+      "ndcg_at_10": 0.3611
+    }
+  },
+  "f6_cold_start_and_fpgrowth": {
+    "cold_start_users": 5,
+    "cold_start_topic_match_popularity": 0.64,
+    "cold_start_topic_match_hybrid": 0.72,
+    "fpgrowth_rules_mined": 3761,
+    "fpgrowth_avg_lift": 3.801,
+    "fpgrowth_avg_confidence": 0.558
+  },
+  "f7_monitoring": {
+    "Spike Detector: Raw Stream (Baseline)": {
+      "tp": 3,
+      "fp": 2,
+      "fn": 0,
+      "precision": 0.6,
+      "recall": 1.0,
+      "f1": 0.75
+    },
+    "Spike Detector: Spam-Filtered Sliding Window (Ours)": {
+      "tp": 3,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    "Spam Detector: Rule Baseline": {
+      "tp": 5,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    "Spam Detector: Isolation Forest + Behavioral (Ours)": {
+      "tp": 5,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    "count_min_sketch_avg_rel_error": 0.0
+  },
+  "f8_rag": {
+    "questions_evaluated": 12,
+    "backend_used": "extractive_mmr_rag",
+    "retrieval_recall_at_5": 0.8333,
+    "retrieval_mrr": 0.4222,
+    "citation_grounding_rate": 1.0,
+    "avg_latency_ms": 1638
+  }
+}

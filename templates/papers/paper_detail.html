@@ -1,0 +1,165 @@
+{% extends "base.html" %}
+
+{% block title %}{{ paper.title }} | External Paper | Research Commons{% endblock %}
+
+{% block content %}
+<section class="py-5">
+    <div class="container">
+
+        <a href="{% url 'unified_search:search' %}" class="btn btn-outline-secondary btn-sm mb-4">
+            &larr; Back to Unified Search
+        </a>
+
+        <div class="card shadow-sm mb-4" style="border-top: 4px solid #AC8500;">
+            <div class="card-body p-4">
+
+                <div class="d-flex flex-wrap gap-2 mb-3 align-items-center">
+                    {% for src in paper.sources %}
+                        <span class="badge" style="background: #001F5F;">{{ src }}</span>
+                    {% empty %}
+                        <span class="badge bg-secondary">{{ paper.get_primary_source_display }}</span>
+                    {% endfor %}
+
+                    {% if paper.publication_year %}
+                        <span class="badge bg-light text-dark border">{{ paper.publication_year }}</span>
+                    {% endif %}
+
+                    <span class="badge" style="background: #AC8500;">
+                        PageRank Score: {{ paper.pagerank_score|floatformat:3 }}
+                    </span>
+
+                    <span class="badge bg-secondary">
+                        Citations: {{ paper.citation_count }}
+                    </span>
+                </div>
+
+                <h2 style="color: #001F5F;">{{ paper.title }}</h2>
+
+                <p class="text-muted mb-2">
+                    <strong>Authors:</strong> {{ paper.authors_display }}
+                </p>
+
+                {% if paper.venue %}
+                    <p class="text-muted mb-2">
+                        <strong>Venue / Source:</strong> {{ paper.venue }}
+                    </p>
+                {% endif %}
+
+                <div class="mb-3">
+                    {% for topic in paper.topics.all %}
+                        <span class="topic-badge me-1 mb-1">{{ topic.name }}</span>
+                    {% endfor %}
+                </div>
+
+                <hr>
+
+                <h5>Abstract</h5>
+                <p>{{ paper.abstract|default:"No abstract available." }}</p>
+
+                <div class="row g-2 small text-muted mb-4">
+                    {% if paper.doi %}
+                        <div class="col-md-4"><strong>DOI:</strong> {{ paper.doi }}</div>
+                    {% endif %}
+                    {% if paper.arxiv_id %}
+                        <div class="col-md-4"><strong>arXiv ID:</strong> {{ paper.arxiv_id }}</div>
+                    {% endif %}
+                    {% if paper.raw_minio_key %}
+                        <div class="col-md-12"><strong>Data Lake Provenance (MinIO):</strong> <code>{{ paper.raw_minio_key }}</code></div>
+                    {% endif %}
+                </div>
+
+                <div class="d-flex flex-wrap gap-2">
+                    <form method="POST" action="{% url 'papers:save_to_library' paper.id %}">
+                        {% csrf_token %}
+                        <button type="submit" class="btn btn-gold">
+                            {% if already_saved %}
+                                Saved in Your Library
+                            {% else %}
+                                + Save to Chanakya Library
+                            {% endif %}
+                        </button>
+                    </form>
+
+                    {% if paper.library_resource %}
+                        <a href="{% url 'research_library:resource_detail' paper.library_resource.id %}"
+                           class="btn btn-outline-primary">
+                            View in Chanakya Library
+                        </a>
+                    {% endif %}
+
+                    {% if paper.url %}
+                        <a href="{{ paper.url }}" target="_blank" rel="noopener noreferrer"
+                           class="btn btn-outline-secondary">
+                            Open Original Source &nearr;
+                        </a>
+                    {% endif %}
+                </div>
+
+            </div>
+        </div>
+
+        {% if paper.merged_duplicates.exists %}
+            <div class="card shadow-sm mb-4">
+                <div class="card-body">
+                    <h5 style="color: #001F5F;">Entity Resolution &amp; Merged Sources</h5>
+                    <p class="text-muted small">
+                        This canonical paper was deduplicated across multiple external feeds using exact identifier matching and MinHash+LSH near-duplicate detection.
+                    </p>
+                    <ul class="list-group list-group-flush">
+                        {% for dup in paper.merged_duplicates.all %}
+                            <li class="list-group-item d-flex justify-content-between align-items-center">
+                                <span>
+                                    <strong>{{ dup.merged_source }}</strong>: {{ dup.merged_title|truncatechars:90 }}
+                                </span>
+                                <span class="badge bg-info text-dark">
+                                    {{ dup.get_method_display }} ({{ dup.similarity_score|floatformat:2 }})
+                                </span>
+                            </li>
+                        {% endfor %}
+                    </ul>
+                </div>
+            </div>
+        {% endif %}
+
+        {% if citing_papers or cited_papers %}
+            <div class="row g-4">
+                {% if citing_papers %}
+                    <div class="col-md-6">
+                        <div class="card shadow-sm h-100">
+                            <div class="card-body">
+                                <h5 style="color: #001F5F;">Cited By (In Corpus)</h5>
+                                <ul class="list-unstyled mb-0">
+                                    {% for cp in citing_papers %}
+                                        <li class="mb-2">
+                                            <a href="{% url 'papers:detail' cp.id %}">{{ cp.title|truncatechars:85 }}</a>
+                                            <small class="text-muted d-block">{{ cp.publication_year|default:"" }} &middot; {{ cp.citation_count }} citations</small>
+                                        </li>
+                                    {% endfor %}
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                {% endif %}
+                {% if cited_papers %}
+                    <div class="col-md-6">
+                        <div class="card shadow-sm h-100">
+                            <div class="card-body">
+                                <h5 style="color: #001F5F;">References (In Corpus)</h5>
+                                <ul class="list-unstyled mb-0">
+                                    {% for cp in cited_papers %}
+                                        <li class="mb-2">
+                                            <a href="{% url 'papers:detail' cp.id %}">{{ cp.title|truncatechars:85 }}</a>
+                                            <small class="text-muted d-block">{{ cp.publication_year|default:"" }} &middot; {{ cp.citation_count }} citations</small>
+                                        </li>
+                                    {% endfor %}
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                {% endif %}
+            </div>
+        {% endif %}
+
+    </div>
+</section>
+{% endblock %}

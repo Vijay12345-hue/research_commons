@@ -1,0 +1,1688 @@
+{
+  "generated_at": "2026-11-22T09:40:04.920532+00:00",
+  "seed": 42,
+  "planted_spam_accounts": [
+    {
+      "user_id": 64,
+      "username": "cu_lokesh_narayanan_60",
+      "pattern": "repetitive_burst_spam"
+    },
+    {
+      "user_id": 65,
+      "username": "cu_malini_nair_61",
+      "pattern": "repetitive_burst_spam"
+    },
+    {
+      "user_id": 66,
+      "username": "cu_naveen_bhat_62",
+      "pattern": "burst_post_and_comment_flood"
+    },
+    {
+      "user_id": 67,
+      "username": "cu_pallavi_krishnamurthy_63",
+      "pattern": "burst_post_and_comment_flood"
+    },
+    {
+      "user_id": 68,
+      "username": "cu_rakesh_murthy_64",
+      "pattern": "automated_velocity_and_spam"
+    }
+  ],
+  "planted_topic_spikes": [
+    {
+      "topic_id": 13,
+      "topic_name": "Quantum & Applied Math",
+      "injected_burst_events": 265,
+      "window_days": 14
+    },
+    {
+      "topic_id": 6,
+      "topic_name": "Cybersecurity",
+      "injected_burst_events": 261,
+      "window_days": 14
+    },
+    {
+      "topic_id": 10,
+      "topic_name": "Biotechnology",
+      "injected_burst_events": 249,
+      "window_days": 14
+    }
+  ],
+  "planted_dedup_pairs": [
+    {
+      "expected_canonical_id": 1,
+      "is_duplicate": true,
+      "variant_kind": "exact_doi_format_diff",
+      "candidate": {
+        "title": "BERT: PRE TRAINING OF DEEP BIDIRECTIONAL TRANSFORMERS FOR LANGUAGE UNDERSTANDING",
+        "doi": "10.48550/arxiv.1810.04805",
+        "arxiv_id": "",
+        "authors": [
+          "Devlin, J.",
+          "Chang, M.",
+          "Lee, K.",
+          "Toutanova, K."
+        ]
+      }
+    },
+    {
+      "expected_canonical_id": 2,
+      "is_duplicate": true,
+      "variant_kind": "title_truncation_no_id",
+      "candidate": {
+        "title": "An Image is Worth 16x16 Words Transformers for Image Recognition at",
+        "doi": "",
+        "arxiv_id": "",
+        "authors": [
+          "A. Dosovitskiy",
+          "L. Beyer",
+          "A. Kolesnikov",
+          "D. Weissenborn",
+          "X. Zhai",
+          "T. Unterthiner"
+        ]
+      }
+    },
+    {
+      "expected_canonical_id": 3,
+      "is_duplicate": true,
+      "variant_kind": "word_swap_author_variant",
+      "candidate": {
+        "title": "PyTorch: Imperative An Style, High-Performance Deep Learning Library",
+        "doi": "",
+        "arxiv_id": "",
+        "authors": [
+          "Paszke, A.",
+          "Gross, S.",
+          "Massa, F.",
+          "Lerer, A.",
+          "Bradbury, J.",
+          "Chanan, G."
+        ]
+      }
+    },
+    {
+      "expected_canonical_id": 4,
+      "is_duplicate": true,
+      "variant_kind": "subtitle_drop_author_variant",
+      "candidate": {
+        "title": "Language Models are Few-Shot Learners Analysis",
+        "doi": "",
+        "arxiv_id": "",
+        "authors": [
+          "B. B.",
+          "B. Mann",
+          "N. Ryder",
+          "M. Subbiah",
+          "J. Kaplan",
+          "P. Dhariwal"
+        ]
+      }
+    },
+    {
+      "expected_canonical_id": 5,
+      "is_duplicate": true,
+      "variant_kind": "exact_doi_format_diff",
+      "candidate": {
+        "title": "LEARNING TRANSFERABLE VISUAL MODELS FROM NATURAL LANGUAGE SUPERVISION",
+        "doi": "10.48550/arxiv.2103.00020",
+        "arxiv_id": "",
+        "authors": [
+          "Radford, A.",
+          "Kim, J.",
+          "Hallacy, C.",
+          "Aditya, R.",
+          "Goh, G.",
+          "Agarwal, S."
+        ]
+      }
+    },
+    {
+      "expected_canonical_id": 6,
+      "is_duplicate": true,
+      "variant_kind": "title_truncation_no_id",
+      "candidate": {
+        "title": "GPT-4 Technical Report Study",
+        "doi": "",
+        "arxiv_id": "",
+        "authors": [
+          "OpenAI",
+          "A. Josh",
+          "A. Steven",
+          "A. Sandhini",
+          "A. Lama",
+          "A. Ilge"
+        ]
+      }
+    },
+    {
+      "expected_canonical_id": 7,
+      "is_duplicate": true,
+      "variant_kind": "word_swap_author_variant",
+      "candidate": {
+        "title": "Highly protein accurate structure prediction with AlphaFold",
+        "doi": "",
+        "arxiv_id": "",
+        "authors": [
+          "Jumper, J.",
+          "Evans, R.",
+          "Pritzel, A.",
+          "Green, T.",
+          "Figurnov, M.",
+          "Ronneberger, O."
+        ]
+      }
+    },
+    {
+      "expected_canonical_id": 8,
+      "is_duplicate": true,
+      "variant_kind": "subtitle_drop_author_variant",
+      "candidate": {
+        "title": "Swin Transformer: Hierarchical Vision Transformer using Shifted Windows Analysis",
+        "doi": "",
+        "arxiv_id": "",
+        "authors": [
+          "Z. Liu",
+          "Y. Lin",
+          "Y. Cao",
+          "H. Hu",
+          "Y. Wei",
+          "Z. Zhang"
+        ]
+      }
+    },
+    {
+      "expected_canonical_id": 9,
+      "is_duplicate": true,
+      "variant_kind": "exact_doi_format_diff",
+      "candidate": {
+        "title": "ROBERTA: A ROBUSTLY OPTIMIZED BERT PRETRAINING APPROACH",
+        "doi": "10.48550/arxiv.1907.11692",
+        "arxiv_id": "",
+        "authors": [
+          "Yinhan, L.",
+          "Myle, O.",
+          "Naman, G.",
+          "Jingfei, D.",
+          "Mandar, J.",
+          "Chen, D."
+        ]
+      }
+    },
+    {
+      "expected_canonical_id": 10,
+      "is_duplicate": true,
+      "variant_kind": "title_truncation_no_id",
+      "candidate": {
+        "title": "Chain-Of-Thought Prompting Elicits Reasoning in Large Language",
+        "doi": "",
+        "arxiv_id": "",
+        "authors": [
+          "J. Wei",
+          "X. Wang",
+          "D. Schuurmans",
+          "M. Bosma",
+          "B. Ichter",
+          "F. Xia"
+        ]
+      }
+    },
+    {
+      "expected_canonical_id": 11,
+      "is_duplicate": true,
+      "variant_kind": "word_swap_author_variant",
+      "candidate": {
+        "title": "High-Resolution Synthesis Image with Latent Diffusion Models",
+        "doi": "",
+        "arxiv_id": "",
+        "authors": [
+          "Rombach, R.",
+          "Blattmann, A.",
+          "Lorenz, D.",
+          "Esser, P.",
+          "Ommer, B."
+        ]
+      }
+    },
+    {
+      "expected_canonical_id": 12,
+      "is_duplicate": true,
+      "variant_kind": "subtitle_drop_author_variant",
+      "candidate": {
+        "title": "MobileNetV2: Inverted Residuals and Linear Bottlenecks Analysis",
+        "doi": "",
+        "arxiv_id": "",
+        "authors": [
+          "M. Sandler",
+          "A. Howard",
+          "M. Zhu",
+          "A. Zhmoginov",
+          "L. Chen"
+        ]
+      }
+    },
+    {
+      "expected_canonical_id": 13,
+      "is_duplicate": true,
+      "variant_kind": "exact_doi_format_diff",
+      "candidate": {
+        "title": "YOLOV3: AN INCREMENTAL IMPROVEMENT",
+        "doi": "10.48550/arxiv.1804.02767",
+        "arxiv_id": "",
+        "authors": [
+          "Redmon, J.",
+          "Farhadi, A."
+        ]
+      }
+    },
+    {
+      "expected_canonical_id": 14,
+      "is_duplicate": true,
+      "variant_kind": "title_truncation_no_id",
+      "candidate": {
+        "title": "Array programming with NumPy Study",
+        "doi": "",
+        "arxiv_id": "",
+        "authors": [
+          "C. Harris",
+          "K. Millman",
+          "S. Walt",
+          "R. Gommers",
+          "P. Virtanen",
+          "D. Cournapeau"
+        ]
+      }
+    },
+    {
+      "expected_canonical_id": 15,
+      "is_duplicate": true,
+      "variant_kind": "word_swap_author_variant",
+      "candidate": {
+        "title": "Exploring Limits the of Transfer Learning with a Unified Text-to-Text Transformer",
+        "doi": "",
+        "arxiv_id": "",
+        "authors": [
+          "Raffel, C.",
+          "Shazeer, N.",
+          "Adam, R.",
+          "Lee, K.",
+          "Narang, S.",
+          "Matena, M."
+        ]
+      }
+    },
+    {
+      "expected_canonical_id": 16,
+      "is_duplicate": true,
+      "variant_kind": "subtitle_drop_author_variant",
+      "candidate": {
+        "title": "EfficientNet: Rethinking Model Scaling for Convolutional Neural Networks Analysis",
+        "doi": "",
+        "arxiv_id": "",
+        "authors": [
+          "M. Tan",
+          "Q. Le"
+        ]
+      }
+    },
+    {
+      "expected_canonical_id": 17,
+      "is_duplicate": true,
+      "variant_kind": "exact_doi_format_diff",
+      "candidate": {
+        "title": "THE LLAMA 3 HERD OF MODELS",
+        "doi": "10.48550/arxiv.2407.21783",
+        "arxiv_id": "",
+        "authors": [
+          "Aaron, G.",
+          "Dubey, A.",
+          "Abhinav, J.",
+          "Abhinav, P.",
+          "Abhishek, K.",
+          "Ahmad, A."
+        ]
+      }
+    },
+    {
+      "expected_canonical_id": 18,
+      "is_duplicate": true,
+      "variant_kind": "title_truncation_no_id",
+      "candidate": {
+        "title": "LLaMA Open and Efficient Foundation Language",
+        "doi": "",
+        "arxiv_id": "",
+        "authors": [
+          "H. Touvron",
+          "T. Lavril",
+          "G. Izacard",
+          "X. Martinet",
+          "M. Lachaux",
+          "T. Lacroix"
+        ]
+      }
+    },
+    {
+      "expected_canonical_id": 19,
+      "is_duplicate": true,
+      "variant_kind": "word_swap_author_variant",
+      "candidate": {
+        "title": "LoRA: Adaptation Low-Rank of Large Language Models",
+        "doi": "",
+        "arxiv_id": "",
+        "authors": [
+          "Hu, J.",
+          "Shen, Y.",
+          "Wallis, P.",
+          "Allen-Zhu, Z.",
+          "Li, Y.",
+          "Wang, S."
+        ]
+      }
+    },
+    {
+      "expected_canonical_id": 20,
+      "is_duplicate": true,
+      "variant_kind": "subtitle_drop_author_variant",
+      "candidate": {
+        "title": "YOLOv4: Optimal Speed and Accuracy of Object Detection Analysis",
+        "doi": "",
+        "arxiv_id": "",
+        "authors": [
+          "A. Bochkovskiy",
+          "C. Wang",
+          "H. Liao"
+        ]
+      }
+    },
+    {
+      "expected_canonical_id": 21,
+      "is_duplicate": true,
+      "variant_kind": "exact_doi_format_diff",
+      "candidate": {
+        "title": "SENTENCE BERT: SENTENCE EMBEDDINGS USING SIAMESE BERT NETWORKS",
+        "doi": "10.18653/v1/d19-1410",
+        "arxiv_id": "",
+        "authors": [
+          "Reimers, N.",
+          "Gurevych, I."
+        ]
+      }
+    },
+    {
+      "expected_canonical_id": 55,
+      "is_duplicate": true,
+      "variant_kind": "title_truncation_no_id",
+      "candidate": {
+        "title": "Llama 2 Open Foundation and Fine-Tuned Chat",
+        "doi": "",
+        "arxiv_id": "",
+        "authors": [
+          "H. Touvron",
+          "M. Louis",
+          "S. Kevin",
+          "A. Peter",
+          "A. Almahairi",
+          "Y. Babaei"
+        ]
+      }
+    },
+    {
+      "expected_canonical_id": 22,
+      "is_duplicate": true,
+      "variant_kind": "word_swap_author_variant",
+      "candidate": {
+        "title": "Denoising Probabilistic Diffusion Models",
+        "doi": "",
+        "arxiv_id": "",
+        "authors": [
+          "Ho, J.",
+          "Ajay, J.",
+          "Abbeel, P."
+        ]
+      }
+    },
+    {
+      "expected_canonical_id": 23,
+      "is_duplicate": true,
+      "variant_kind": "subtitle_drop_author_variant",
+      "candidate": {
+        "title": "Qwen3 Technical Report Analysis",
+        "doi": "",
+        "arxiv_id": "",
+        "authors": [
+          "Y. An",
+          "A. Li",
+          "B. Yang",
+          "B. Zhang",
+          "B. Hui",
+          "Z. Bo"
+        ]
+      }
+    },
+    {
+      "expected_canonical_id": 24,
+      "is_duplicate": true,
+      "variant_kind": "exact_doi_format_diff",
+      "candidate": {
+        "title": "ACCURATE STRUCTURE PREDICTION OF BIOMOLECULAR INTERACTIONS WITH ALPHAFOLD 3",
+        "doi": "10.1038/s41586-024-07487-w",
+        "arxiv_id": "",
+        "authors": [
+          "Abramson, J.",
+          "Adler, J.",
+          "Dunger, J.",
+          "Evans, R.",
+          "Green, T.",
+          "Pritzel, A."
+        ]
+      }
+    },
+    {
+      "expected_canonical_id": 25,
+      "is_duplicate": true,
+      "variant_kind": "title_truncation_no_id",
+      "candidate": {
+        "title": "Segment Anything Study",
+        "doi": "",
+        "arxiv_id": "",
+        "authors": [
+          "A. Kirillov",
+          "E. Mintun",
+          "N. Ravi",
+          "H. Mao",
+          "C. Rolland",
+          "L. Gustafson"
+        ]
+      }
+    },
+    {
+      "expected_canonical_id": 26,
+      "is_duplicate": true,
+      "variant_kind": "word_swap_author_variant",
+      "candidate": {
+        "title": "Momentum for Contrast Unsupervised Visual Representation Learning",
+        "doi": "",
+        "arxiv_id": "",
+        "authors": [
+          "He, K.",
+          "Fan, H.",
+          "Wu, Y.",
+          "Xie, S.",
+          "Girshick, R."
+        ]
+      }
+    },
+    {
+      "expected_canonical_id": 27,
+      "is_duplicate": true,
+      "variant_kind": "subtitle_drop_author_variant",
+      "candidate": {
+        "title": "DeepSeek-R1 incentivizes reasoning in LLMs through reinforcement learning Analysis",
+        "doi": "",
+        "arxiv_id": "",
+        "authors": [
+          "D. Guo",
+          "D. Yang",
+          "H. Zhang",
+          "J. Song",
+          "P. Wang",
+          "Q. Zhu"
+        ]
+      }
+    },
+    {
+      "expected_canonical_id": 28,
+      "is_duplicate": true,
+      "variant_kind": "exact_doi_format_diff",
+      "candidate": {
+        "title": "A SIMPLE FRAMEWORK FOR CONTRASTIVE LEARNING OF VISUAL REPRESENTATIONS",
+        "doi": "10.48550/arxiv.2002.05709",
+        "arxiv_id": "",
+        "authors": [
+          "Chen, T.",
+          "Kornblith, S.",
+          "Norouzi, M.",
+          "Hinton, G."
+        ]
+      }
+    },
+    {
+      "expected_canonical_id": 29,
+      "is_duplicate": true,
+      "variant_kind": "title_truncation_no_id",
+      "candidate": {
+        "title": "Transformers State-of-the-Art Natural Language Processing Study",
+        "doi": "",
+        "arxiv_id": "",
+        "authors": [
+          "T. Wolf",
+          "L. Debut",
+          "V. Sanh",
+          "J. Chaumond",
+          "C. Delangue",
+          "A. Moi"
+        ]
+      }
+    },
+    {
+      "expected_canonical_id": 30,
+      "is_duplicate": true,
+      "variant_kind": "word_swap_author_variant",
+      "candidate": {
+        "title": "Representation with Learning Contrastive Predictive Coding",
+        "doi": "",
+        "arxiv_id": "",
+        "authors": [
+          "Oord, A.",
+          "Yazhe, L.",
+          "Vinyals, O."
+        ]
+      }
+    },
+    {
+      "expected_canonical_id": 31,
+      "is_duplicate": true,
+      "variant_kind": "subtitle_drop_author_variant",
+      "candidate": {
+        "title": "A survey on Image Data Augmentation for Deep Learning Analysis",
+        "doi": "",
+        "arxiv_id": "",
+        "authors": [
+          "C. Shorten",
+          "T. Khoshgoftaar"
+        ]
+      }
+    },
+    {
+      "expected_canonical_id": 32,
+      "is_duplicate": true,
+      "variant_kind": "exact_doi_format_diff",
+      "candidate": {
+        "title": "YOLOV7: TRAINABLE BAG OF FREEBIES SETS NEW STATE OF THE ART FOR REAL TIME OBJECT DETECTORS",
+        "doi": "10.1109/cvpr52729.2023.00721",
+        "arxiv_id": "",
+        "authors": [
+          "Wang, C.",
+          "Bochkovskiy, A.",
+          "Liao, H."
+        ]
+      }
+    },
+    {
+      "expected_canonical_id": 33,
+      "is_duplicate": true,
+      "variant_kind": "title_truncation_no_id",
+      "candidate": {
+        "title": "Masked Autoencoders Are Scalable Vision",
+        "doi": "",
+        "arxiv_id": "",
+        "authors": [
+          "K. He",
+          "X. Chen",
+          "S. Xie",
+          "Y. Li",
+          "P. Doll\u00e1r",
+          "R. Girshick"
+        ]
+      }
+    },
+    {
+      "expected_canonical_id": 34,
+      "is_duplicate": true,
+      "variant_kind": "word_swap_author_variant",
+      "candidate": {
+        "title": "A Survey Comprehensive on Graph Neural Networks",
+        "doi": "",
+        "arxiv_id": "",
+        "authors": [
+          "Wu, Z.",
+          "Pan, S.",
+          "Chen, F.",
+          "Long, G.",
+          "Zhang, C.",
+          "Yu, P."
+        ]
+      }
+    },
+    {
+      "expected_canonical_id": 35,
+      "is_duplicate": true,
+      "variant_kind": "subtitle_drop_author_variant",
+      "candidate": {
+        "title": "Squeeze-and-Excitation Networks Analysis",
+        "doi": "",
+        "arxiv_id": "",
+        "authors": [
+          "J. Hu",
+          "L. Shen",
+          "S. Albanie",
+          "G. Sun",
+          "E. Wu"
+        ]
+      }
+    },
+    {
+      "expected_canonical_id": 36,
+      "is_duplicate": true,
+      "variant_kind": "exact_doi_format_diff",
+      "candidate": {
+        "title": "DEEP CONTEXTUALIZED WORD REPRESENTATIONS",
+        "doi": "10.18653/v1/n18-1202",
+        "arxiv_id": "",
+        "authors": [
+          "Peters, M.",
+          "Neumann, M.",
+          "Iyyer, M.",
+          "Gardner, M.",
+          "Clark, C.",
+          "Lee, K."
+        ]
+      }
+    },
+    {
+      "expected_canonical_id": 37,
+      "is_duplicate": true,
+      "variant_kind": "title_truncation_no_id",
+      "candidate": {
+        "title": "Searching for MobileNetV3 Study",
+        "doi": "",
+        "arxiv_id": "",
+        "authors": [
+          "A. Howard",
+          "M. Sandler",
+          "B. Chen",
+          "W. Wang",
+          "L. Chen",
+          "M. Tan"
+        ]
+      }
+    },
+    {
+      "expected_canonical_id": 38,
+      "is_duplicate": true,
+      "variant_kind": "word_swap_author_variant",
+      "candidate": {
+        "title": "Evaluating Language Large Models Trained on Code",
+        "doi": "",
+        "arxiv_id": "",
+        "authors": [
+          "Chen, M.",
+          "Tworek, J.",
+          "Jun, H.",
+          "Qiming, Y.",
+          "Pinto, H.",
+          "Kaplan, J."
+        ]
+      }
+    },
+    {
+      "expected_canonical_id": 39,
+      "is_duplicate": true,
+      "variant_kind": "subtitle_drop_author_variant",
+      "candidate": {
+        "title": "Systematic review of research on artificial intelligence applications in higher education \u2013 where are the educators? Analysis",
+        "doi": "",
+        "arxiv_id": "",
+        "authors": [
+          "O. Zawacki\u2010Richter",
+          "V. Mar\u00edn",
+          "M. Bond",
+          "F. Gouverneur"
+        ]
+      }
+    },
+    {
+      "expected_canonical_id": null,
+      "is_duplicate": false,
+      "variant_kind": "distinct_paper",
+      "candidate": {
+        "title": "Novel Comparative Empirical Investigation #101 of Artificial Intellegiencs Under Cybersecurity Constraints in Regional Systems",
+        "doi": "",
+        "arxiv_id": "",
+        "authors": [
+          "Researcher0 Alpha",
+          "Scientist0 Beta"
+        ]
+      }
+    },
+    {
+      "expected_canonical_id": null,
+      "is_duplicate": false,
+      "variant_kind": "distinct_paper",
+      "candidate": {
+        "title": "Novel Comparative Empirical Investigation #102 of Artificial Intelligence Under Data Science Constraints in Regional Systems",
+        "doi": "",
+        "arxiv_id": "",
+        "authors": [
+          "Researcher1 Alpha",
+          "Scientist1 Beta"
+        ]
+      }
+    },
+    {
+      "expected_canonical_id": null,
+      "is_duplicate": false,
+      "variant_kind": "distinct_paper",
+      "candidate": {
+        "title": "Novel Comparative Empirical Investigation #103 of Biotechnology Under Economics & Public Policy Constraints in Regional Systems",
+        "doi": "",
+        "arxiv_id": "",
+        "authors": [
+          "Researcher2 Alpha",
+          "Scientist2 Beta"
+        ]
+      }
+    },
+    {
+      "expected_canonical_id": null,
+      "is_duplicate": false,
+      "variant_kind": "distinct_paper",
+      "candidate": {
+        "title": "Novel Comparative Empirical Investigation #104 of Cybersecurity Under Internet of Things Constraints in Regional Systems",
+        "doi": "",
+        "arxiv_id": "",
+        "authors": [
+          "Researcher3 Alpha",
+          "Scientist3 Beta"
+        ]
+      }
+    },
+    {
+      "expected_canonical_id": null,
+      "is_duplicate": false,
+      "variant_kind": "distinct_paper",
+      "candidate": {
+        "title": "Novel Comparative Empirical Investigation #105 of Data Science Under Machine Learning Constraints in Regional Systems",
+        "doi": "",
+        "arxiv_id": "",
+        "authors": [
+          "Researcher4 Alpha",
+          "Scientist4 Beta"
+        ]
+      }
+    },
+    {
+      "expected_canonical_id": null,
+      "is_duplicate": false,
+      "variant_kind": "distinct_paper",
+      "candidate": {
+        "title": "Novel Comparative Empirical Investigation #106 of Economics & Public Policy Under Management & Finance Constraints in Regional Systems",
+        "doi": "",
+        "arxiv_id": "",
+        "authors": [
+          "Researcher5 Alpha",
+          "Scientist5 Beta"
+        ]
+      }
+    },
+    {
+      "expected_canonical_id": null,
+      "is_duplicate": false,
+      "variant_kind": "distinct_paper",
+      "candidate": {
+        "title": "Novel Comparative Empirical Investigation #107 of Internet of Things Under Quantum & Applied Math Constraints in Regional Systems",
+        "doi": "",
+        "arxiv_id": "",
+        "authors": [
+          "Researcher6 Alpha",
+          "Scientist6 Beta"
+        ]
+      }
+    },
+    {
+      "expected_canonical_id": null,
+      "is_duplicate": false,
+      "variant_kind": "distinct_paper",
+      "candidate": {
+        "title": "Novel Comparative Empirical Investigation #108 of Machine Learning Under Renewable Energy Constraints in Regional Systems",
+        "doi": "",
+        "arxiv_id": "",
+        "authors": [
+          "Researcher7 Alpha",
+          "Scientist7 Beta"
+        ]
+      }
+    },
+    {
+      "expected_canonical_id": null,
+      "is_duplicate": false,
+      "variant_kind": "distinct_paper",
+      "candidate": {
+        "title": "Novel Comparative Empirical Investigation #109 of Management & Finance Under Robotics Constraints in Regional Systems",
+        "doi": "",
+        "arxiv_id": "",
+        "authors": [
+          "Researcher8 Alpha",
+          "Scientist8 Beta"
+        ]
+      }
+    },
+    {
+      "expected_canonical_id": null,
+      "is_duplicate": false,
+      "variant_kind": "distinct_paper",
+      "candidate": {
+        "title": "Novel Comparative Empirical Investigation #110 of Quantum & Applied Math Under Signal Processing Constraints in Regional Systems",
+        "doi": "",
+        "arxiv_id": "",
+        "authors": [
+          "Researcher9 Alpha",
+          "Scientist9 Beta"
+        ]
+      }
+    },
+    {
+      "expected_canonical_id": null,
+      "is_duplicate": false,
+      "variant_kind": "distinct_paper",
+      "candidate": {
+        "title": "Novel Comparative Empirical Investigation #111 of Renewable Energy Under Artificial Intellegiencs Constraints in Regional Systems",
+        "doi": "",
+        "arxiv_id": "",
+        "authors": [
+          "Researcher10 Alpha",
+          "Scientist10 Beta"
+        ]
+      }
+    },
+    {
+      "expected_canonical_id": null,
+      "is_duplicate": false,
+      "variant_kind": "distinct_paper",
+      "candidate": {
+        "title": "Novel Comparative Empirical Investigation #112 of Robotics Under Artificial Intelligence Constraints in Regional Systems",
+        "doi": "",
+        "arxiv_id": "",
+        "authors": [
+          "Researcher11 Alpha",
+          "Scientist11 Beta"
+        ]
+      }
+    },
+    {
+      "expected_canonical_id": null,
+      "is_duplicate": false,
+      "variant_kind": "distinct_paper",
+      "candidate": {
+        "title": "Novel Comparative Empirical Investigation #113 of Signal Processing Under Biotechnology Constraints in Regional Systems",
+        "doi": "",
+        "arxiv_id": "",
+        "authors": [
+          "Researcher12 Alpha",
+          "Scientist12 Beta"
+        ]
+      }
+    },
+    {
+      "expected_canonical_id": null,
+      "is_duplicate": false,
+      "variant_kind": "distinct_paper",
+      "candidate": {
+        "title": "Novel Comparative Empirical Investigation #114 of Artificial Intellegiencs Under Cybersecurity Constraints in Regional Systems",
+        "doi": "",
+        "arxiv_id": "",
+        "authors": [
+          "Researcher13 Alpha",
+          "Scientist13 Beta"
+        ]
+      }
+    },
+    {
+      "expected_canonical_id": null,
+      "is_duplicate": false,
+      "variant_kind": "distinct_paper",
+      "candidate": {
+        "title": "Novel Comparative Empirical Investigation #115 of Artificial Intelligence Under Data Science Constraints in Regional Systems",
+        "doi": "",
+        "arxiv_id": "",
+        "authors": [
+          "Researcher14 Alpha",
+          "Scientist14 Beta"
+        ]
+      }
+    },
+    {
+      "expected_canonical_id": null,
+      "is_duplicate": false,
+      "variant_kind": "distinct_paper",
+      "candidate": {
+        "title": "Novel Comparative Empirical Investigation #116 of Biotechnology Under Economics & Public Policy Constraints in Regional Systems",
+        "doi": "",
+        "arxiv_id": "",
+        "authors": [
+          "Researcher15 Alpha",
+          "Scientist15 Beta"
+        ]
+      }
+    },
+    {
+      "expected_canonical_id": null,
+      "is_duplicate": false,
+      "variant_kind": "distinct_paper",
+      "candidate": {
+        "title": "Novel Comparative Empirical Investigation #117 of Cybersecurity Under Internet of Things Constraints in Regional Systems",
+        "doi": "",
+        "arxiv_id": "",
+        "authors": [
+          "Researcher16 Alpha",
+          "Scientist16 Beta"
+        ]
+      }
+    },
+    {
+      "expected_canonical_id": null,
+      "is_duplicate": false,
+      "variant_kind": "distinct_paper",
+      "candidate": {
+        "title": "Novel Comparative Empirical Investigation #118 of Data Science Under Machine Learning Constraints in Regional Systems",
+        "doi": "",
+        "arxiv_id": "",
+        "authors": [
+          "Researcher17 Alpha",
+          "Scientist17 Beta"
+        ]
+      }
+    },
+    {
+      "expected_canonical_id": null,
+      "is_duplicate": false,
+      "variant_kind": "distinct_paper",
+      "candidate": {
+        "title": "Novel Comparative Empirical Investigation #119 of Economics & Public Policy Under Management & Finance Constraints in Regional Systems",
+        "doi": "",
+        "arxiv_id": "",
+        "authors": [
+          "Researcher18 Alpha",
+          "Scientist18 Beta"
+        ]
+      }
+    },
+    {
+      "expected_canonical_id": null,
+      "is_duplicate": false,
+      "variant_kind": "distinct_paper",
+      "candidate": {
+        "title": "Novel Comparative Empirical Investigation #120 of Internet of Things Under Quantum & Applied Math Constraints in Regional Systems",
+        "doi": "",
+        "arxiv_id": "",
+        "authors": [
+          "Researcher19 Alpha",
+          "Scientist19 Beta"
+        ]
+      }
+    },
+    {
+      "expected_canonical_id": null,
+      "is_duplicate": false,
+      "variant_kind": "distinct_paper",
+      "candidate": {
+        "title": "Novel Comparative Empirical Investigation #121 of Machine Learning Under Renewable Energy Constraints in Regional Systems",
+        "doi": "",
+        "arxiv_id": "",
+        "authors": [
+          "Researcher20 Alpha",
+          "Scientist20 Beta"
+        ]
+      }
+    },
+    {
+      "expected_canonical_id": null,
+      "is_duplicate": false,
+      "variant_kind": "distinct_paper",
+      "candidate": {
+        "title": "Novel Comparative Empirical Investigation #122 of Management & Finance Under Robotics Constraints in Regional Systems",
+        "doi": "",
+        "arxiv_id": "",
+        "authors": [
+          "Researcher21 Alpha",
+          "Scientist21 Beta"
+        ]
+      }
+    },
+    {
+      "expected_canonical_id": null,
+      "is_duplicate": false,
+      "variant_kind": "distinct_paper",
+      "candidate": {
+        "title": "Novel Comparative Empirical Investigation #123 of Quantum & Applied Math Under Signal Processing Constraints in Regional Systems",
+        "doi": "",
+        "arxiv_id": "",
+        "authors": [
+          "Researcher22 Alpha",
+          "Scientist22 Beta"
+        ]
+      }
+    },
+    {
+      "expected_canonical_id": null,
+      "is_duplicate": false,
+      "variant_kind": "distinct_paper",
+      "candidate": {
+        "title": "Novel Comparative Empirical Investigation #124 of Renewable Energy Under Artificial Intellegiencs Constraints in Regional Systems",
+        "doi": "",
+        "arxiv_id": "",
+        "authors": [
+          "Researcher23 Alpha",
+          "Scientist23 Beta"
+        ]
+      }
+    },
+    {
+      "expected_canonical_id": null,
+      "is_duplicate": false,
+      "variant_kind": "distinct_paper",
+      "candidate": {
+        "title": "Novel Comparative Empirical Investigation #125 of Robotics Under Artificial Intelligence Constraints in Regional Systems",
+        "doi": "",
+        "arxiv_id": "",
+        "authors": [
+          "Researcher24 Alpha",
+          "Scientist24 Beta"
+        ]
+      }
+    },
+    {
+      "expected_canonical_id": null,
+      "is_duplicate": false,
+      "variant_kind": "distinct_paper",
+      "candidate": {
+        "title": "Novel Comparative Empirical Investigation #126 of Signal Processing Under Biotechnology Constraints in Regional Systems",
+        "doi": "",
+        "arxiv_id": "",
+        "authors": [
+          "Researcher25 Alpha",
+          "Scientist25 Beta"
+        ]
+      }
+    },
+    {
+      "expected_canonical_id": null,
+      "is_duplicate": false,
+      "variant_kind": "distinct_paper",
+      "candidate": {
+        "title": "Novel Comparative Empirical Investigation #127 of Artificial Intellegiencs Under Cybersecurity Constraints in Regional Systems",
+        "doi": "",
+        "arxiv_id": "",
+        "authors": [
+          "Researcher26 Alpha",
+          "Scientist26 Beta"
+        ]
+      }
+    },
+    {
+      "expected_canonical_id": null,
+      "is_duplicate": false,
+      "variant_kind": "distinct_paper",
+      "candidate": {
+        "title": "Novel Comparative Empirical Investigation #128 of Artificial Intelligence Under Data Science Constraints in Regional Systems",
+        "doi": "",
+        "arxiv_id": "",
+        "authors": [
+          "Researcher27 Alpha",
+          "Scientist27 Beta"
+        ]
+      }
+    },
+    {
+      "expected_canonical_id": null,
+      "is_duplicate": false,
+      "variant_kind": "distinct_paper",
+      "candidate": {
+        "title": "Novel Comparative Empirical Investigation #129 of Biotechnology Under Economics & Public Policy Constraints in Regional Systems",
+        "doi": "",
+        "arxiv_id": "",
+        "authors": [
+          "Researcher28 Alpha",
+          "Scientist28 Beta"
+        ]
+      }
+    },
+    {
+      "expected_canonical_id": null,
+      "is_duplicate": false,
+      "variant_kind": "distinct_paper",
+      "candidate": {
+        "title": "Novel Comparative Empirical Investigation #130 of Cybersecurity Under Internet of Things Constraints in Regional Systems",
+        "doi": "",
+        "arxiv_id": "",
+        "authors": [
+          "Researcher29 Alpha",
+          "Scientist29 Beta"
+        ]
+      }
+    },
+    {
+      "expected_canonical_id": null,
+      "is_duplicate": false,
+      "variant_kind": "distinct_paper",
+      "candidate": {
+        "title": "Novel Comparative Empirical Investigation #131 of Data Science Under Machine Learning Constraints in Regional Systems",
+        "doi": "",
+        "arxiv_id": "",
+        "authors": [
+          "Researcher30 Alpha",
+          "Scientist30 Beta"
+        ]
+      }
+    },
+    {
+      "expected_canonical_id": null,
+      "is_duplicate": false,
+      "variant_kind": "distinct_paper",
+      "candidate": {
+        "title": "Novel Comparative Empirical Investigation #132 of Economics & Public Policy Under Management & Finance Constraints in Regional Systems",
+        "doi": "",
+        "arxiv_id": "",
+        "authors": [
+          "Researcher31 Alpha",
+          "Scientist31 Beta"
+        ]
+      }
+    },
+    {
+      "expected_canonical_id": null,
+      "is_duplicate": false,
+      "variant_kind": "distinct_paper",
+      "candidate": {
+        "title": "Novel Comparative Empirical Investigation #133 of Internet of Things Under Quantum & Applied Math Constraints in Regional Systems",
+        "doi": "",
+        "arxiv_id": "",
+        "authors": [
+          "Researcher32 Alpha",
+          "Scientist32 Beta"
+        ]
+      }
+    },
+    {
+      "expected_canonical_id": null,
+      "is_duplicate": false,
+      "variant_kind": "distinct_paper",
+      "candidate": {
+        "title": "Novel Comparative Empirical Investigation #134 of Machine Learning Under Renewable Energy Constraints in Regional Systems",
+        "doi": "",
+        "arxiv_id": "",
+        "authors": [
+          "Researcher33 Alpha",
+          "Scientist33 Beta"
+        ]
+      }
+    },
+    {
+      "expected_canonical_id": null,
+      "is_duplicate": false,
+      "variant_kind": "distinct_paper",
+      "candidate": {
+        "title": "Novel Comparative Empirical Investigation #135 of Management & Finance Under Robotics Constraints in Regional Systems",
+        "doi": "",
+        "arxiv_id": "",
+        "authors": [
+          "Researcher34 Alpha",
+          "Scientist34 Beta"
+        ]
+      }
+    },
+    {
+      "expected_canonical_id": null,
+      "is_duplicate": false,
+      "variant_kind": "distinct_paper",
+      "candidate": {
+        "title": "Novel Comparative Empirical Investigation #136 of Quantum & Applied Math Under Signal Processing Constraints in Regional Systems",
+        "doi": "",
+        "arxiv_id": "",
+        "authors": [
+          "Researcher35 Alpha",
+          "Scientist35 Beta"
+        ]
+      }
+    },
+    {
+      "expected_canonical_id": null,
+      "is_duplicate": false,
+      "variant_kind": "distinct_paper",
+      "candidate": {
+        "title": "Novel Comparative Empirical Investigation #137 of Renewable Energy Under Artificial Intellegiencs Constraints in Regional Systems",
+        "doi": "",
+        "arxiv_id": "",
+        "authors": [
+          "Researcher36 Alpha",
+          "Scientist36 Beta"
+        ]
+      }
+    },
+    {
+      "expected_canonical_id": null,
+      "is_duplicate": false,
+      "variant_kind": "distinct_paper",
+      "candidate": {
+        "title": "Novel Comparative Empirical Investigation #138 of Robotics Under Artificial Intelligence Constraints in Regional Systems",
+        "doi": "",
+        "arxiv_id": "",
+        "authors": [
+          "Researcher37 Alpha",
+          "Scientist37 Beta"
+        ]
+      }
+    },
+    {
+      "expected_canonical_id": null,
+      "is_duplicate": false,
+      "variant_kind": "distinct_paper",
+      "candidate": {
+        "title": "Novel Comparative Empirical Investigation #139 of Signal Processing Under Biotechnology Constraints in Regional Systems",
+        "doi": "",
+        "arxiv_id": "",
+        "authors": [
+          "Researcher38 Alpha",
+          "Scientist38 Beta"
+        ]
+      }
+    },
+    {
+      "expected_canonical_id": null,
+      "is_duplicate": false,
+      "variant_kind": "distinct_paper",
+      "candidate": {
+        "title": "Novel Comparative Empirical Investigation #140 of Artificial Intellegiencs Under Cybersecurity Constraints in Regional Systems",
+        "doi": "",
+        "arxiv_id": "",
+        "authors": [
+          "Researcher39 Alpha",
+          "Scientist39 Beta"
+        ]
+      }
+    }
+  ],
+  "cold_start_user_ids": [
+    59,
+    60,
+    61,
+    62,
+    63
+  ],
+  "search_rag_benchmarks": [
+    {
+      "query": "deep learning neural network architectures",
+      "question": "What are the main methods and findings reported in recent research on deep learning neural network architectures?",
+      "topic": "Machine Learning",
+      "relevant_paper_ids": [
+        1,
+        50,
+        15,
+        38,
+        6,
+        36,
+        4,
+        18,
+        9,
+        3,
+        5,
+        54,
+        13,
+        16,
+        2,
+        29,
+        40,
+        7,
+        10,
+        25,
+        47,
+        33,
+        37,
+        8,
+        45
+      ]
+    },
+    {
+      "query": "large language models reasoning and retrieval",
+      "question": "What are the main methods and findings reported in recent research on large language models reasoning and retrieval?",
+      "topic": "Artificial Intelligence",
+      "relevant_paper_ids": [
+        50,
+        15,
+        6,
+        18,
+        80,
+        96,
+        55,
+        5,
+        54,
+        78,
+        88,
+        49,
+        66,
+        73,
+        17,
+        79,
+        81,
+        84,
+        87,
+        92,
+        56,
+        95,
+        23,
+        27,
+        41
+      ]
+    },
+    {
+      "query": "big data mining and data warehouse analytics",
+      "question": "What are the main methods and findings reported in recent research on big data mining and data warehouse analytics?",
+      "topic": "Data Science",
+      "relevant_paper_ids": [
+        79,
+        97,
+        98,
+        99,
+        100,
+        101,
+        102,
+        103,
+        104,
+        105,
+        106,
+        107,
+        108,
+        109,
+        110,
+        111,
+        112,
+        113,
+        114,
+        115,
+        116,
+        117,
+        118,
+        119,
+        120
+      ]
+    },
+    {
+      "query": "network intrusion detection and cybersecurity",
+      "question": "What are the main methods and findings reported in recent research on network intrusion detection and cybersecurity?",
+      "topic": "Cybersecurity",
+      "relevant_paper_ids": [
+        153,
+        159,
+        151,
+        198,
+        152,
+        193,
+        154,
+        202,
+        155,
+        156,
+        157,
+        158,
+        160,
+        161,
+        162,
+        163,
+        164,
+        165,
+        139,
+        166,
+        167,
+        168,
+        169,
+        170,
+        171
+      ]
+    },
+    {
+      "query": "internet of things edge computing smart sensors",
+      "question": "What are the main methods and findings reported in recent research on internet of things edge computing smart sensors?",
+      "topic": "Internet of Things",
+      "relevant_paper_ids": [
+        54,
+        47,
+        79,
+        205,
+        219,
+        153,
+        231,
+        229,
+        206,
+        233,
+        207,
+        208,
+        209,
+        210,
+        211,
+        151,
+        212,
+        213,
+        214,
+        215,
+        216,
+        217,
+        218,
+        220,
+        221
+      ]
+    },
+    {
+      "query": "autonomous robotics navigation and motion planning",
+      "question": "What are the main methods and findings reported in recent research on autonomous robotics navigation and motion planning?",
+      "topic": "Robotics",
+      "relevant_paper_ids": [
+        54,
+        255,
+        248,
+        250,
+        253,
+        267,
+        229,
+        281,
+        82,
+        287,
+        249,
+        251,
+        252,
+        254,
+        256,
+        257,
+        258,
+        259,
+        260,
+        261,
+        213,
+        262,
+        214,
+        263,
+        264
+      ]
+    },
+    {
+      "query": "solar photovoltaic renewable energy smart grid",
+      "question": "What are the main methods and findings reported in recent research on solar photovoltaic renewable energy smart grid?",
+      "topic": "Renewable Energy",
+      "relevant_paper_ids": [
+        288,
+        289,
+        290,
+        225,
+        291,
+        103,
+        292,
+        293,
+        294,
+        295,
+        296,
+        297,
+        298,
+        299,
+        300,
+        301,
+        302,
+        303,
+        304,
+        305,
+        127,
+        306,
+        307,
+        308,
+        163
+      ]
+    },
+    {
+      "query": "biomedical signal processing EEG reconstruction",
+      "question": "What are the main methods and findings reported in recent research on biomedical signal processing EEG reconstruction?",
+      "topic": "Signal Processing",
+      "relevant_paper_ids": [
+        256,
+        338,
+        224,
+        339,
+        226,
+        105,
+        340,
+        341,
+        342,
+        343,
+        344,
+        345,
+        346,
+        347,
+        348,
+        349,
+        350,
+        351,
+        352,
+        142,
+        353,
+        354,
+        355,
+        356,
+        357
+      ]
+    },
+    {
+      "query": "CRISPR genomics bioinformatics computational biology",
+      "question": "What are the main methods and findings reported in recent research on CRISPR genomics bioinformatics computational biology?",
+      "topic": "Biotechnology",
+      "relevant_paper_ids": [
+        393,
+        387,
+        388,
+        389,
+        390,
+        391,
+        392,
+        394,
+        227,
+        395,
+        396,
+        397,
+        398,
+        399,
+        400,
+        401,
+        402,
+        403,
+        404,
+        405,
+        406,
+        407,
+        408,
+        409,
+        410
+      ]
+    },
+    {
+      "query": "sustainable digital economy and public policy governance",
+      "question": "What are the main methods and findings reported in recent research on sustainable digital economy and public policy governance?",
+      "topic": "Economics & Public Policy",
+      "relevant_paper_ids": [
+        79,
+        205,
+        219,
+        74,
+        233,
+        441,
+        464,
+        442,
+        443,
+        208,
+        444,
+        445,
+        446,
+        447,
+        448,
+        449,
+        450,
+        257,
+        451,
+        452,
+        453,
+        454,
+        151,
+        455,
+        456
+      ]
+    },
+    {
+      "query": "supply chain analytics and financial risk management",
+      "question": "What are the main methods and findings reported in recent research on supply chain analytics and financial risk management?",
+      "topic": "Management & Finance",
+      "relevant_paper_ids": [
+        205,
+        449,
+        465,
+        479,
+        510,
+        480,
+        481,
+        118,
+        121,
+        482,
+        131,
+        483,
+        484,
+        485,
+        486,
+        487,
+        488,
+        489,
+        490,
+        491,
+        492,
+        493,
+        494,
+        495,
+        496
+      ]
+    },
+    {
+      "query": "quantum computing optimization and graph algorithms",
+      "question": "What are the main methods and findings reported in recent research on quantum computing optimization and graph algorithms?",
+      "topic": "Quantum & Applied Math",
+      "relevant_paper_ids": [
+        34,
+        528,
+        59,
+        65,
+        70,
+        549,
+        550,
+        74,
+        233,
+        86,
+        529,
+        530,
+        531,
+        532,
+        533,
+        534,
+        535,
+        536,
+        537,
+        151,
+        538,
+        539,
+        540,
+        541,
+        542
+      ]
+    }
+  ]
+}

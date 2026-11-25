@@ -9,20 +9,29 @@
 
     <div class="container">
 
+        <!-- DASHBOARD HEADING -->
         <div class="dashboard-heading mb-4">
             <span class="section-eyebrow">RESEARCH COMMONS</span>
-            <h2>Welcome, {{ request.user.first_name|default:request.user.username }}</h2>
+
+            <h2>
+                Welcome, {{ request.user.first_name|default:request.user.username }}
+            </h2>
+
             <p class="text-muted">
                 Your research and collaboration workspace
             </p>
         </div>
 
+
+        <!-- PROFILE AND ACADEMIC INFORMATION -->
         {% if profile %}
 
             <div class="row g-4">
 
+                <!-- PROFILE CARD -->
                 <div class="col-lg-4">
-                    <div class="dashboard-card">
+
+                    <div class="dashboard-card h-100">
 
                         <div class="dashboard-avatar">
                             {{ request.user.first_name|first|upper }}
@@ -41,11 +50,14 @@
                         </span>
 
                     </div>
+
                 </div>
 
+
+                <!-- ACADEMIC INFORMATION -->
                 <div class="col-lg-8">
 
-                    <div class="dashboard-card">
+                    <div class="dashboard-card h-100">
 
                         <h4>Academic Information</h4>
 
@@ -53,6 +65,7 @@
 
                         <p>
                             <strong>School:</strong>
+
                             {% if profile.department and profile.department.school %}
                                 {{ profile.department.school.name }}
                             {% else %}
@@ -62,6 +75,7 @@
 
                         <p>
                             <strong>Department:</strong>
+
                             {% if profile.department %}
                                 {{ profile.department.name }}
                             {% else %}
@@ -71,6 +85,7 @@
 
                         <p>
                             <strong>About:</strong>
+
                             {{ profile.bio|default:"No biography added yet." }}
                         </p>
 
@@ -107,33 +122,242 @@
 
         {% endif %}
 
-        
-<div class="mt-4">
 
-    <a href="{% url 'research_library:library_home' %}"
-       class="btn btn-gold">
-        <i class="bi bi-journal-bookmark"></i>
-        My Research Library
-    </a>
+        <!-- DASHBOARD NAVIGATION -->
+        <div class="mt-4 d-flex flex-wrap gap-2">
 
-    <a href="{% url 'accounts:profile_edit' %}"
-       class="btn btn-outline-primary">
-        Edit My Profile
-    </a>
+            <a href="{% url 'research_library:library_home' %}"
+               class="btn btn-gold">
 
-    <a href="{% url 'accounts:members' %}"
-       class="btn btn-primary">
-        <i class="bi bi-people"></i>
-        Find University Members
-    </a>
+                <i class="bi bi-journal-bookmark"></i>
+                My Research Library
 
-    <a href="{% url 'home' %}"
-       class="btn btn-outline-primary">
-        Back to Home
-    </a>
+            </a>
 
-</div>
+            <a href="{% url 'accounts:profile_edit' %}"
+               class="btn btn-outline-primary">
 
+                Edit My Profile
+
+            </a>
+
+            <a href="{% url 'accounts:members' %}"
+               class="btn btn-primary">
+
+                <i class="bi bi-people"></i>
+                Find University Members
+
+            </a>
+
+            <a href="{% url 'research_assistant:home' %}"
+               class="btn btn-outline-primary">
+
+                Ask Sutra AI
+
+            </a>
+
+            <a href="{% url 'trends:dashboard' %}"
+               class="btn btn-outline-primary">
+
+                Trends &amp; Spikes
+
+            </a>
+
+            {% if request.user.is_staff or profile.role == 'admin' %}
+                <a href="{% url 'institutional_analytics:dashboard' %}"
+                   class="btn btn-gold">
+                    Institutional Analytics
+                </a>
+            {% endif %}
+
+            <a href="{% url 'home' %}"
+               class="btn btn-outline-primary">
+
+                Back to Home
+
+            </a>
+
+        </div>
+
+
+        <!-- ===================================== -->
+        <!-- F6: RECOMMENDED RESEARCH PAPERS -->
+        <!-- ===================================== -->
+
+        <section class="mt-5">
+
+            <div class="mb-4">
+
+                <span class="section-eyebrow">
+                    PERSONALIZED DISCOVERY
+                </span>
+
+                <h3>Recommended for You</h3>
+
+                <p class="text-muted">
+                    Discover research resources based on your interests
+                    and research activity.
+                </p>
+
+            </div>
+
+            <div class="row g-4">
+
+                {% for paper in recommended_papers %}
+
+                    <div class="col-md-6 col-lg-4">
+
+                        <div class="dashboard-card h-100 d-flex flex-column">
+
+                            <div class="mb-3 d-flex flex-wrap gap-1">
+                                <span class="topic-badge">
+                                    {{ paper.get_resource_type_display }}
+                                </span>
+                                {% if paper.rec_reason %}
+                                    <span class="badge bg-light text-dark border small">
+                                        {{ paper.rec_reason }}
+                                    </span>
+                                {% endif %}
+                            </div>
+
+                            <h5>
+                                {{ paper.title }}
+                            </h5>
+
+                            <p class="text-muted">
+                                {{ paper.description|truncatewords:20|default:"No description available." }}
+                            </p>
+
+                            <div class="mt-auto">
+
+                                <a href="{% url 'research_library:resource_detail' paper.id %}"
+                                   class="btn btn-outline-primary btn-sm">
+
+                                    <i class="bi bi-book"></i>
+                                    View Research
+
+                                </a>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                {% empty %}
+
+                    <div class="col-12">
+
+                        <div class="dashboard-card">
+
+                            <p class="text-muted mb-0">
+                                No research recommendations are available yet.
+                                Save research papers or add research interests
+                                to improve your recommendations.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                {% endfor %}
+
+            </div>
+
+        </section>
+
+
+        <!-- ===================================== -->
+        <!-- F6: MEMBER RECOMMENDATIONS -->
+        <!-- ===================================== -->
+
+        <section class="mt-5">
+
+            <div class="mb-4">
+
+                <span class="section-eyebrow">
+                    RESEARCH NETWORK
+                </span>
+
+                <h3>People You May Want to Connect With</h3>
+
+                <p class="text-muted">
+                    Discover university members who share your research interests.
+                </p>
+
+            </div>
+
+            <div class="row g-4">
+
+                {% for member in recommended_members %}
+
+                    <div class="col-md-6 col-lg-4">
+
+                        <div class="dashboard-card h-100 d-flex flex-column">
+
+                            <div class="dashboard-avatar mb-3">
+                                {{ member.user.first_name|first|upper|default:member.user.username|first|upper }}
+                            </div>
+
+                            <h5>
+                                {{ member.user.get_full_name|default:member.user.username }}
+                            </h5>
+
+                            <p class="text-muted mb-2">
+                                {{ member.get_role_display }}
+                            </p>
+
+                            <p class="mb-2">
+                                {% if member.department %}
+                                    {{ member.department.name }}
+                                {% else %}
+                                    Department not assigned
+                                {% endif %}
+                            </p>
+
+                            {% if member.match_reason %}
+                                <p class="small text-muted mb-3">
+                                    <span class="badge bg-light text-dark border">{{ member.match_reason }}</span>
+                                </p>
+                            {% endif %}
+
+                            <div class="mt-auto">
+
+                                <a href="{% url 'accounts:members' %}"
+                                   class="btn btn-outline-primary btn-sm">
+
+                                    <i class="bi bi-people"></i>
+                                    Explore Members
+
+                                </a>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                {% empty %}
+
+                    <div class="col-12">
+
+                        <div class="dashboard-card">
+
+                            <p class="text-muted mb-0">
+                                No member recommendations are available yet.
+                                Add research interests and topics to your profile
+                                to discover relevant members.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                {% endfor %}
+
+            </div>
+
+        </section>
 
     </div>
 

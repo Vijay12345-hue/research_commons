@@ -1,0 +1,517 @@
+{% extends "base.html" %}
+
+{% block title %}Institutional Analytics Dashboard | Chanakya Research Commons{% endblock %}
+
+{% block content %}
+<div class="container py-4">
+
+    <!-- HEADER -->
+    <div class="d-flex flex-wrap justify-content-between align-items-center mb-4 gap-2">
+        <div>
+            <span class="section-eyebrow">F9 &middot; DUCKDB OVER PARQUET STAR SCHEMA &middot; ADMIN ONLY</span>
+            <h2 style="color: #001F5F;" class="mb-1">Institutional Research Analytics Dashboard</h2>
+            <p class="text-muted mb-0">
+                Columnar OLAP analytics over <code>warehouse/*.parquet</code> mirrored in MinIO
+                {% if last_refresh %}
+                    &middot; Last refreshed {{ last_refresh.completed_at|date:"d M Y, h:i A" }}
+                    {% if last_refresh.minio_synced %}<span class="badge bg-success ms-1">MinIO Synced</span>{% endif %}
+                {% endif %}
+            </p>
+        </div>
+        <div class="d-flex gap-2">
+            <a href="{% url 'trends:dashboard' %}" class="btn btn-outline-primary">F7 Trends &amp; Flags</a>
+            <form method="POST" action="{% url 'institutional_analytics:refresh_warehouse' %}">
+                {% csrf_token %}
+                <button type="submit" class="btn btn-gold">Rebuild Parquet Star Schema</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- EXECUTIVE KPI CARDS -->
+    <div class="row g-3 mb-4">
+        <div class="col-6 col-md-2">
+            <div class="card border-0 shadow-sm text-center p-3 h-100" style="border-top: 3px solid #001F5F !important;">
+                <small class="text-muted">Total Activity</small>
+                <h3 style="color: #001F5F;" class="mb-0">{{ data.kpis.total_events }}</h3>
+            </div>
+        </div>
+        <div class="col-6 col-md-2">
+            <div class="card border-0 shadow-sm text-center p-3 h-100" style="border-top: 3px solid #AC8500 !important;">
+                <small class="text-muted">Active Members</small>
+                <h3 style="color: #001F5F;" class="mb-0">{{ data.kpis.active_members }}</h3>
+            </div>
+        </div>
+        <div class="col-6 col-md-2">
+            <div class="card border-0 shadow-sm text-center p-3 h-100" style="border-top: 3px solid #001F5F !important;">
+                <small class="text-muted">Departments</small>
+                <h3 style="color: #001F5F;" class="mb-0">{{ data.kpis.active_departments }}</h3>
+            </div>
+        </div>
+        <div class="col-6 col-md-2">
+            <div class="card border-0 shadow-sm text-center p-3 h-100" style="border-top: 3px solid #AC8500 !important;">
+                <small class="text-muted">Research Topics</small>
+                <h3 style="color: #001F5F;" class="mb-0">{{ data.kpis.total_topics }}</h3>
+            </div>
+        </div>
+        <div class="col-6 col-md-2">
+            <div class="card border-0 shadow-sm text-center p-3 h-100" style="border-top: 3px solid #001F5F !important;">
+                <small class="text-muted">Library Items</small>
+                <h3 style="color: #001F5F;" class="mb-0">{{ data.kpis.library_papers }}</h3>
+            </div>
+        </div>
+        <div class="col-6 col-md-2">
+            <div class="card border-0 shadow-sm text-center p-3 h-100" style="border-top: 3px solid #2F855A !important;">
+                <small class="text-muted">Cross-Dept Collab</small>
+                <h3 style="color: #2F855A;" class="mb-0">{{ data.kpis.cross_dept_pct }}%</h3>
+            </div>
+        </div>
+    </div>
+
+    <!-- INTERACTIVE 4-LEVEL DRILL-DOWN: UNIVERSITY -> DEPARTMENT -> TOPIC -> MEMBER -->
+    <div class="card border-0 shadow-sm mb-4" style="border-top: 4px solid #001F5F !important;">
+        <div class="card-body p-4">
+            <div class="d-flex flex-wrap justify-content-between align-items-center mb-3">
+                <div>
+                    <h4 style="color: #001F5F;" class="mb-1">Hierarchical Drill-Down: University &rarr; Department &rarr; Topic &rarr; Member</h4>
+                    <nav aria-label="breadcrumb">
+                        <ol class="breadcrumb mb-0 small">
+                            <li class="breadcrumb-item">
+                                <a href="{% url 'institutional_analytics:dashboard' %}">Chanakya University (All)</a>
+                            </li>
+                            {% if data.selected_dept %}
+                                <li class="breadcrumb-item">
+                                    <a href="?dept={{ data.selected_dept.department_id }}">{{ data.selected_dept.department_name }}</a>
+                                </li>
+                            {% endif %}
+                            {% if data.selected_topic %}
+                                <li class="breadcrumb-item">
+                                    <a href="?{% if dept_id %}dept={{ dept_id }}&{% endif %}topic={{ data.selected_topic.topic_id }}">{{ data.selected_topic.topic_name }}</a>
+                                </li>
+                            {% endif %}
+                            {% if data.selected_member %}
+                                <li class="breadcrumb-item active">{{ data.selected_member.full_name }}</li>
+                            {% endif %}
+                        </ol>
+                    </nav>
+                </div>
+                {% if dept_id or topic_id or member_id %}
+                    <a href="{% url 'institutional_analytics:dashboard' %}" class="btn btn-outline-secondary btn-sm">Reset Drill-Down</a>
+                {% endif %}
+            </div>
+
+            <div class="row g-3">
+                <!-- Level 1: Departments -->
+                <div class="col-lg-4">
+                    <h6 class="text-muted">1. Departments (Click to Drill Down)</h6>
+                    <div class="list-group" style="max-height: 290px; overflow-y: auto;">
+                        {% for d in data.drill_departments %}
+                            <a href="?dept={{ d.department_id }}"
+                               class="list-group-item list-group-item-action d-flex justify-content-between align-items-center {% if dept_id == d.department_id %}active{% endif %}">
+                                <div>
+                                    <strong>{{ d.department_code }}</strong> &middot; {{ d.department_name|truncatechars:28 }}
+                                    <small class="d-block {% if dept_id == d.department_id %}text-light{% else %}text-muted{% endif %}">{{ d.members_count }} members</small>
+                                </div>
+                                <span class="badge {% if dept_id == d.department_id %}bg-warning text-dark{% else %}bg-secondary{% endif %}">{{ d.events_count }}</span>
+                            </a>
+                        {% endfor %}
+                    </div>
+                </div>
+
+                <!-- Level 2: Topics -->
+                <div class="col-lg-4">
+                    <h6 class="text-muted">2. Topics {% if data.selected_dept %}in {{ data.selected_dept.department_code }}{% else %}(University){% endif %}</h6>
+                    <div class="list-group" style="max-height: 290px; overflow-y: auto;">
+                        {% for t in data.drill_topics %}
+                            <a href="?{% if dept_id %}dept={{ dept_id }}&{% endif %}topic={{ t.topic_id }}"
+                               class="list-group-item list-group-item-action d-flex justify-content-between align-items-center {% if topic_id == t.topic_id %}active{% endif %}">
+                                <div>
+                                    <strong>{{ t.topic_name }}</strong>
+                                    <small class="d-block {% if topic_id == t.topic_id %}text-light{% else %}text-muted{% endif %}">{{ t.active_members }} active &middot; {{ t.cluster_label|truncatechars:24 }}</small>
+                                </div>
+                                <span class="badge {% if topic_id == t.topic_id %}bg-warning text-dark{% else %}bg-secondary{% endif %}">{{ t.events_count }}</span>
+                            </a>
+                        {% empty %}
+                            <div class="list-group-item text-muted small">No topic activity for this slice.</div>
+                        {% endfor %}
+                    </div>
+                </div>
+
+                <!-- Level 3: Members -->
+                <div class="col-lg-4">
+                    <h6 class="text-muted">3. Active Members (Click for Member Profile)</h6>
+                    <div class="list-group" style="max-height: 290px; overflow-y: auto;">
+                        {% for m in data.drill_members %}
+                            <a href="?{% if dept_id %}dept={{ dept_id }}&{% endif %}{% if topic_id %}topic={{ topic_id }}&{% endif %}member={{ m.user_id }}"
+                               class="list-group-item list-group-item-action d-flex justify-content-between align-items-center {% if member_id == m.user_id %}active{% endif %}">
+                                <div>
+                                    <strong>{{ m.full_name }}</strong>
+                                    <small class="d-block {% if member_id == m.user_id %}text-light{% else %}text-muted{% endif %}">{{ m.role|title }} &middot; {{ m.saves }} saves &middot; {{ m.posts_comments }} posts/comments</small>
+                                </div>
+                                <span class="badge {% if member_id == m.user_id %}bg-warning text-dark{% else %}bg-primary{% endif %}">{{ m.events_count }}</span>
+                            </a>
+                        {% empty %}
+                            <div class="list-group-item text-muted small">No member activity for this filter.</div>
+                        {% endfor %}
+                    </div>
+                </div>
+            </div>
+
+            <!-- Level 4: Selected Member Detail -->
+            {% if data.selected_member %}
+                <div class="mt-4 p-3 rounded-3 border" style="background: #FAF8F2;">
+                    <div class="d-flex justify-content-between align-items-center mb-2">
+                        <h5 style="color: #001F5F;" class="mb-0">
+                            4. Member Deep-Dive: {{ data.selected_member.full_name }} ({{ data.selected_member.username }})
+                        </h5>
+                        <span class="badge" style="background: #AC8500;">{{ data.selected_member.role|title }} &middot; {{ data.selected_member.department_name }}</span>
+                    </div>
+                    <div class="row g-3 mt-1">
+                        <div class="col-md-6">
+                            <strong class="small text-muted d-block mb-1">Event Breakdown</strong>
+                            {% for ev in data.selected_member.event_breakdown %}
+                                <span class="badge bg-primary me-1 mb-1">{{ ev.event_type }}: {{ ev.count }}</span>
+                            {% endfor %}
+                        </div>
+                        <div class="col-md-6">
+                            <strong class="small text-muted d-block mb-1">Primary Research Topics</strong>
+                            {% for tp in data.selected_member.top_topics %}
+                                <span class="topic-badge me-1 mb-1">{{ tp.topic_name }} ({{ tp.count }})</span>
+                            {% endfor %}
+                        </div>
+                    </div>
+                </div>
+            {% endif %}
+        </div>
+    </div>
+
+    <!-- CHARTS ROW -->
+    <div class="row g-4 mb-4">
+        <div class="col-lg-6">
+            <div class="card border-0 shadow-sm h-100">
+                <div class="card-body p-4">
+                    <h5 style="color: #001F5F;" class="mb-3">Engagement Trends Over Time (Monthly)</h5>
+                    <div style="height: 290px;">
+                        <canvas id="engagementChart"></canvas>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-lg-6">
+            <div class="card border-0 shadow-sm h-100">
+                <div class="card-body p-4">
+                    <h5 style="color: #001F5F;" class="mb-3">Research Activity by Department Over Time</h5>
+                    <div style="height: 290px;">
+                        <canvas id="deptTimeChart"></canvas>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- CROSS-DEPARTMENT COLLABORATION MATRIX & TOP BRIDGES -->
+    <div class="row g-4 mb-4">
+        <div class="col-lg-7">
+            <div class="card border-0 shadow-sm h-100">
+                <div class="card-body p-4">
+                    <h5 style="color: #001F5F;" class="mb-1">Cross-Department Collaboration Matrix</h5>
+                    <p class="text-muted small mb-3">Directed member follows, discussion comments, and upvotes across top departments.</p>
+                    <div class="table-responsive">
+                        <table class="table table-bordered table-sm text-center align-middle mb-0">
+                            <thead>
+                                <tr>
+                                    <th>From \ To</th>
+                                    {% for code in data.collab_matrix.codes %}
+                                        <th>{{ code }}</th>
+                                    {% endfor %}
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for row in data.collab_matrix.rows %}
+                                    <tr>
+                                        <th class="table-light">{{ row.code }}</th>
+                                        {% for val in row.cells %}
+                                            <td style="{% if val >= 40 %}background:#001F5F;color:white;font-weight:700;{% elif val >= 15 %}background:#D8B84F;color:#001F5F;font-weight:600;{% elif val > 0 %}background:#FAF8F2;{% endif %}">
+                                                {{ val }}
+                                            </td>
+                                        {% endfor %}
+                                    </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-lg-5">
+            <div class="card border-0 shadow-sm h-100">
+                <div class="card-body p-4">
+                    <h5 style="color: #001F5F;" class="mb-3">Top Cross-Department Research Bridges</h5>
+                    <div class="table-responsive">
+                        <table class="table table-sm align-middle mb-0">
+                            <thead>
+                                <tr>
+                                    <th>Source &rarr; Target</th>
+                                    <th>Interactions</th>
+                                    <th>Weight</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for pair in data.cross_dept_pairs %}
+                                    <tr>
+                                        <td class="small">
+                                            <strong>{{ pair.src_code }}</strong> &rarr; <strong>{{ pair.dst_code }}</strong>
+                                        </td>
+                                        <td>{{ pair.interactions }}</td>
+                                        <td><span class="badge" style="background:#AC8500;">{{ pair.weight }}</span></td>
+                                    </tr>
+                                {% empty %}
+                                    <tr><td colspan="3" class="text-muted small">No cross-department interactions yet.</td></tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- HIERARCHICAL TOPIC CLUSTERING -->
+    <div class="card border-0 shadow-sm mb-4">
+        <div class="card-body p-4">
+            <h5 style="color: #001F5F;" class="mb-1">Hierarchical Clustering of Research Topics (Ward Linkage on Semantic Embeddings)</h5>
+            <p class="text-muted small mb-3">Groups university topics into higher-order interdisciplinary research themes automatically.</p>
+            <div class="row g-3">
+                {% for cl in data.topic_clusters %}
+                    <div class="col-md-4">
+                        <div class="border rounded-3 p-3 h-100" style="background: #FAF8F2;">
+                            <div class="d-flex justify-content-between align-items-center mb-2">
+                                <span class="badge" style="background: #001F5F;">Cluster {{ cl.cluster_id }}</span>
+                                <small class="text-muted">{{ cl.total_events }} events</small>
+                            </div>
+                            <h6 style="color: #001F5F;">{{ cl.label }}</h6>
+                            <div class="d-flex flex-wrap gap-1 mt-2">
+                                {% for t in cl.topics %}
+                                    <a href="?topic={{ t.topic_id }}" class="topic-badge">{{ t.name }} ({{ t.events }})</a>
+                                {% endfor %}
+                            </div>
+                        </div>
+                    </div>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+
+    <!-- MOST SAVED & MOST DISCUSSED PAPERS -->
+    <div class="row g-4 mb-4">
+        <div class="col-lg-6">
+            <div class="card border-0 shadow-sm h-100">
+                <div class="card-body p-4">
+                    <h5 style="color: #001F5F;" class="mb-3">Most Saved Papers in Chanakya Library</h5>
+                    <div class="table-responsive">
+                        <table class="table table-sm align-middle mb-0">
+                            <thead>
+                                <tr><th>Paper</th><th>Saves</th><th>PageRank</th></tr>
+                            </thead>
+                            <tbody>
+                                {% for p in data.most_saved %}
+                                    <tr>
+                                        <td class="small">
+                                            <a href="{% url 'research_library:resource_detail' p.resource_id %}">{{ p.title|truncatechars:65 }}</a>
+                                        </td>
+                                        <td><span class="badge bg-success">{{ p.save_count }}</span></td>
+                                        <td><code>{{ p.pagerank }}</code></td>
+                                    </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-lg-6">
+            <div class="card border-0 shadow-sm h-100">
+                <div class="card-body p-4">
+                    <h5 style="color: #001F5F;" class="mb-3">Most Discussed Papers</h5>
+                    <div class="table-responsive">
+                        <table class="table table-sm align-middle mb-0">
+                            <thead>
+                                <tr><th>Paper</th><th>Posts</th><th>Saves</th></tr>
+                            </thead>
+                            <tbody>
+                                {% for p in data.most_discussed %}
+                                    <tr>
+                                        <td class="small">
+                                            <a href="{% url 'research_library:resource_detail' p.resource_id %}">{{ p.title|truncatechars:65 }}</a>
+                                        </td>
+                                        <td><span class="badge bg-primary">{{ p.discussion_count }}</span></td>
+                                        <td>{{ p.save_count }}</td>
+                                    </tr>
+                                {% empty %}
+                                    <tr><td colspan="3" class="text-muted small">No linked discussion papers yet.</td></tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- QUANTITATIVE EVALUATION RESULTS SUMMARY -->
+    {% if eval_results %}
+        <div class="card border-0 shadow-sm mb-4" style="border-top: 4px solid #AC8500 !important;">
+            <div class="card-body p-4">
+                <h4 style="color: #001F5F;" class="mb-1">Quantitative Evaluation Benchmarks (Intelligent Features vs. Baselines)</h4>
+                <p class="text-muted small mb-3">Reproducible metrics from <code>python manage.py run_evaluations</code> saved in <code>evaluation/results.json</code>.</p>
+
+                <div class="row g-3">
+                    {% if eval_results.f5_search %}
+                        <div class="col-lg-6">
+                            <h6 style="color: #001F5F;">F5 Unified Search Quality</h6>
+                            <table class="table table-sm table-bordered small">
+                                <thead><tr><th>Method</th><th>P@5</th><th>R@10</th><th>MRR</th><th>NDCG@10</th></tr></thead>
+                                <tbody>
+                                    {% for name, m in eval_results.f5_search.items %}
+                                        <tr>
+                                            <td><strong>{{ name }}</strong></td>
+                                            <td>{{ m.precision_at_5 }}</td>
+                                            <td>{{ m.recall_at_10 }}</td>
+                                            <td>{{ m.mrr }}</td>
+                                            <td>{{ m.ndcg_at_10 }}</td>
+                                        </tr>
+                                    {% endfor %}
+                                </tbody>
+                            </table>
+                        </div>
+                    {% endif %}
+
+                    {% if eval_results.f6_recommendations %}
+                        <div class="col-lg-6">
+                            <h6 style="color: #001F5F;">F6 Recommendations (Chronological Holdout)</h6>
+                            <table class="table table-sm table-bordered small">
+                                <thead><tr><th>Method</th><th>P@5</th><th>R@10</th><th>Hit@10</th><th>NDCG@10</th></tr></thead>
+                                <tbody>
+                                    {% for name, m in eval_results.f6_recommendations.items %}
+                                        <tr>
+                                            <td><strong>{{ name }}</strong></td>
+                                            <td>{{ m.precision_at_5 }}</td>
+                                            <td>{{ m.recall_at_10 }}</td>
+                                            <td>{{ m.hit_rate_at_10 }}</td>
+                                            <td>{{ m.ndcg_at_10 }}</td>
+                                        </tr>
+                                    {% endfor %}
+                                </tbody>
+                            </table>
+                        </div>
+                    {% endif %}
+
+                    {% if eval_results.f5_deduplication %}
+                        <div class="col-lg-4">
+                            <h6 style="color: #001F5F;">F5 Deduplication (Planted Ground Truth)</h6>
+                            <table class="table table-sm table-bordered small">
+                                <thead><tr><th>Method</th><th>Prec</th><th>Rec</th><th>F1</th></tr></thead>
+                                <tbody>
+                                    {% for name, m in eval_results.f5_deduplication.items %}
+                                        <tr>
+                                            <td><strong>{{ name }}</strong></td>
+                                            <td>{{ m.precision }}</td>
+                                            <td>{{ m.recall }}</td>
+                                            <td><strong>{{ m.f1 }}</strong></td>
+                                        </tr>
+                                    {% endfor %}
+                                </tbody>
+                            </table>
+                        </div>
+                    {% endif %}
+
+                    {% if eval_results.f7_monitoring %}
+                        <div class="col-lg-4">
+                            <h6 style="color: #001F5F;">F7 Spikes &amp; Spam Detection</h6>
+                            <table class="table table-sm table-bordered small">
+                                <thead><tr><th>Detector</th><th>Prec</th><th>Rec</th><th>F1</th></tr></thead>
+                                <tbody>
+                                    {% for name, m in eval_results.f7_monitoring.items %}
+                                        {% if m.f1 != None %}
+                                        <tr>
+                                            <td><strong>{{ name }}</strong></td>
+                                            <td>{{ m.precision }}</td>
+                                            <td>{{ m.recall }}</td>
+                                            <td><strong>{{ m.f1 }}</strong></td>
+                                        </tr>
+                                        {% endif %}
+                                    {% endfor %}
+                                </tbody>
+                            </table>
+                        </div>
+                    {% endif %}
+
+                    {% if eval_results.f8_rag %}
+                        <div class="col-lg-4">
+                            <h6 style="color: #001F5F;">F8 Research Assistant (RAG)</h6>
+                            <ul class="list-group list-group-flush small">
+                                <li class="list-group-item d-flex justify-content-between"><span>Retrieval Recall@5</span><strong>{{ eval_results.f8_rag.retrieval_recall_at_5 }}</strong></li>
+                                <li class="list-group-item d-flex justify-content-between"><span>Retrieval MRR</span><strong>{{ eval_results.f8_rag.retrieval_mrr }}</strong></li>
+                                <li class="list-group-item d-flex justify-content-between"><span>Citation Grounding Rate</span><strong>{{ eval_results.f8_rag.citation_grounding_rate }}</strong></li>
+                                <li class="list-group-item d-flex justify-content-between"><span>Avg Latency (ms)</span><strong>{{ eval_results.f8_rag.avg_latency_ms }} ms</strong></li>
+                            </ul>
+                        </div>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    {% endif %}
+
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
+<script>
+    const engData = {{ engagement_json|safe }};
+    if (engData.labels && engData.labels.length > 0) {
+        new Chart(document.getElementById("engagementChart"), {
+            type: "bar",
+            data: {
+                labels: engData.labels,
+                datasets: [
+                    { label: "Views & Searches", data: engData.discovery, backgroundColor: "#001F5F" },
+                    { label: "Library Saves", data: engData.saves, backgroundColor: "#AC8500" },
+                    { label: "Posts, Comments & Upvotes", data: engData.discussions, backgroundColor: "#2F855A" },
+                ]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                scales: { x: { stacked: true }, y: { stacked: true, beginAtZero: true } },
+                plugins: { legend: { position: "bottom" } }
+            }
+        });
+    }
+
+    const deptData = {{ dept_time_json|safe }};
+    const colors = ["#001F5F", "#AC8500", "#C53030", "#2B6CB0", "#2F855A", "#6B46C1"];
+    if (deptData.labels && deptData.datasets.length > 0) {
+        new Chart(document.getElementById("deptTimeChart"), {
+            type: "line",
+            data: {
+                labels: deptData.labels,
+                datasets: deptData.datasets.map((ds, i) => ({
+                    label: ds.label,
+                    data: ds.counts,
+                    borderColor: colors[i % colors.length],
+                    borderWidth: 2,
+                    tension: 0.25,
+                    fill: false,
+                }))
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: { legend: { position: "bottom" } },
+                scales: { y: { beginAtZero: true } }
+            }
+        });
+    }
+</script>
+{% endblock %}

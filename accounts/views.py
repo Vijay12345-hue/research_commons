@@ -6,6 +6,11 @@ from django.shortcuts import render, redirect, get_object_or_404
 from django.views.decorators.http import require_GET, require_POST
 from django.db import transaction
 
+from recommendations.services import (
+    get_paper_recommendations,
+    get_member_recommendations,
+)
+
 from .forms import RegisterForm, UserUpdateForm, ProfileUpdateForm
 from .models import (
     Department,
@@ -79,18 +84,32 @@ def dashboard_view(request):
         "topics"
     ).first()
 
+    recommended_papers = get_paper_recommendations(
+        request.user,
+        limit=5
+    )
+
+    recommended_members = get_member_recommendations(
+        request.user,
+        limit=5
+    )
+
     return render(
         request,
         "accounts/dashboard.html",
-        {"profile": profile}
+        {
+            "profile": profile,
+            "recommended_papers": recommended_papers,
+            "recommended_members": recommended_members,
+        }
     )
+
 
 
 @login_required
 def profile_edit_view(request):
 
-    profile = get_object_or_404(
-        Profile,
+    profile, created = Profile.objects.get_or_create(
         user=request.user
     )
 
@@ -109,7 +128,6 @@ def profile_edit_view(request):
         if user_form.is_valid() and profile_form.is_valid():
 
             with transaction.atomic():
-
                 user_form.save()
                 profile_form.save()
 

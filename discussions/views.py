@@ -154,6 +154,9 @@ def post_list_view(request):
         posts = recommended_posts
         feed_title = "Recommended Research Posts"
 
+    # Cap rendered feed size for crisp page load with 500+ discussions
+    posts = posts[:30]
+
     # Posts already upvoted by the current user
     voted_post_ids = set(
         PostVote.objects.filter(
