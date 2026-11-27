@@ -56,6 +56,9 @@ Research Commons Administration
 
             --darkened-bg: #F4F2EB;
             --selected-bg: #F5F0DF;
+            --selected-row: #F5F0DF;
+            --body-quiet-color: #556075;
+            --body-loud-color: #001F5F;
 
             --button-fg: #FFFFFF;
             --button-bg: #001F5F;
@@ -91,10 +94,18 @@ Research Commons Administration
         div.breadcrumbs {
             background: #F5F0DF !important;
             color: #001F5F !important;
+            border-bottom: 1px solid #E4DFD1 !important;
         }
 
-        div.breadcrumbs a {
+        div.breadcrumbs a,
+        div.breadcrumbs a:link,
+        div.breadcrumbs a:visited {
             color: #001F5F !important;
+            font-weight: 600 !important;
+        }
+
+        div.breadcrumbs a:hover {
+            color: #AC8500 !important;
         }
 
         #content h1 {
@@ -146,20 +157,111 @@ Research Commons Administration
         }
 
 
-/* Fix text inside navy section headings */
+/* Fix text inside navy section headings & full-width captions */
 
 .module caption,
-.module caption a,
-.module h2,
-.module h2 a {
-    color: #AC8500!important;
+.module h2 {
+    color: #FFFFFF !important;
     background-color: #001F5F !important;
     text-align: left;
     padding: 10px 12px;
     font-weight: 700;
-    display: block;
     visibility: visible;
     opacity: 1;
+}
+
+.module caption a,
+.module h2 a {
+    color: #FFFFFF !important;
+    text-decoration: none;
+}
+
+.module caption a:hover,
+.module h2 a:hover {
+    color: #D8B84F !important;
+}
+
+/* High-contrast Django Admin left sidebar & selected rows */
+#nav-sidebar,
+#nav-sidebar .module,
+#nav-sidebar table {
+    background: #FFFFFF !important;
+}
+
+#nav-sidebar tr.current-model,
+#nav-sidebar .current-model,
+#nav-sidebar .current-model th,
+#nav-sidebar .current-model td,
+#result_list tr.selected,
+#result_list tr.selected th,
+#result_list tr.selected td {
+    background: #F5F0DF !important;
+    color: #001F5F !important;
+}
+
+#nav-sidebar .current-model th {
+    border-left: 4px solid #AC8500 !important;
+}
+
+#nav-sidebar a,
+#nav-sidebar .current-model a,
+#nav-sidebar .current-model a:link,
+#nav-sidebar .current-model a:visited {
+    color: #001F5F !important;
+    font-weight: 600 !important;
+}
+
+#nav-sidebar a:hover,
+#nav-sidebar .current-model a:hover {
+    color: #AC8500 !important;
+}
+
+/* Keep sidebar navy section captions crisp WHITE (higher specificity than #nav-sidebar a) */
+#nav-sidebar .module caption,
+#nav-sidebar .module caption a,
+#nav-sidebar .module caption a:link,
+#nav-sidebar .module caption a:visited,
+#content .module caption,
+#content .module caption a,
+#content .module caption a:link,
+#content .module caption a:visited,
+#changelist-filter h2 {
+    background: #001F5F !important;
+    color: #FFFFFF !important;
+    font-weight: 700 !important;
+}
+
+#nav-sidebar .module caption a:hover,
+#content .module caption a:hover {
+    color: #D8B84F !important;
+}
+
+#nav-filter {
+    background: #FFFFFF !important;
+    color: #202B40 !important;
+    border: 1px solid #D8D5CC !important;
+}
+
+/* Table headers: crisp WHITE text & sort links on Chanakya Navy */
+#result_list thead th,
+#result_list thead th .text,
+#result_list thead th .text a,
+#result_list thead th .text a:link,
+#result_list thead th .text a:visited,
+#result_list thead th .text span,
+#result_list thead th a,
+#result_list thead th a:link,
+#result_list thead th a:visited,
+#result_list thead th.sorted,
+#result_list thead th.sortable {
+    background: #001F5F !important;
+    color: #FFFFFF !important;
+}
+
+#result_list thead th a:hover,
+#result_list thead th .text a:hover {
+    color: #D8B84F !important;
+    background: #001746 !important;
 }
 /* Make Admin header text clearly visible */
 
@@ -190,9 +292,5 @@ Research Commons Administration
     color: #eff0f3 !important;
     fill: #001F5F;
 }
-        #result_list thead th {
-            background: #08089d !important;
-            color: #FFFFFF !important;
-        }
     </style>
 {% endblock %}

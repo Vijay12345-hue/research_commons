@@ -213,15 +213,14 @@ def _try_ollama_answer(question, passages):
         return None, None
 
     context_blocks = []
-    for p in passages:
-        context_blocks.append(f"[{p['rank']}] {p['title']} ({p['source_kind']}):\n{p['text']}")
+    for p in passages[:5]:
+        context_blocks.append(f"[{p['rank']}] {p['title']} ({p['source_kind']}):\n{p['text'][:550]}")
     context_str = "\n\n".join(context_blocks)
 
     prompt = (
-        "You are the Chanakya University Research Assistant. Answer the researcher's question "
-        "ONLY using the retrieved scholarly passages below. Cite every factual claim inline "
-        "using square brackets like [1], [2]. Do not invent papers or facts outside the passages. "
-        "Be concise, scholarly, and clear.\n\n"
+        "You are Sutra, the Chanakya University Research Assistant. Answer the researcher's question "
+        "in 3-5 concise sentences ONLY using the retrieved scholarly passages below. Cite every factual "
+        "claim inline using square brackets like [1], [2]. Never invent papers or facts outside the passages.\n\n"
         f"Question: {question}\n\n"
         f"Retrieved Passages:\n{context_str}\n\n"
         "Grounded Answer:"
@@ -230,7 +229,12 @@ def _try_ollama_answer(question, passages):
     try:
         gen_resp = requests.post(
             f"{ollama_url}/api/generate",
-            json={"model": chosen_model, "prompt": prompt, "stream": False},
+            json={
+                "model": chosen_model,
+                "prompt": prompt,
+                "stream": False,
+                "options": {"temperature": 0.2, "num_predict": 260},
+            },
             timeout=timeout,
         )
         if gen_resp.status_code == 200:

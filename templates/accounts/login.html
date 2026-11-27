@@ -40,6 +40,9 @@
                         class="form-control"
                         placeholder="Enter your username"
                         autocomplete="username"
+                        autocapitalize="none"
+                        autocorrect="off"
+                        spellcheck="false"
                         required
                     >
 
@@ -53,15 +56,25 @@
                         Password
                     </label>
 
-                    <input
-                        type="password"
-                        name="password"
-                        id="id_password"
-                        class="form-control"
-                        placeholder="Enter your password"
-                        autocomplete="current-password"
-                        required
-                    >
+                    <div class="input-group">
+                        <input
+                            type="password"
+                            name="password"
+                            id="id_password"
+                            class="form-control"
+                            placeholder="Enter your password"
+                            autocomplete="current-password"
+                            autocapitalize="none"
+                            autocorrect="off"
+                            required
+                        >
+                        <button type="button"
+                                class="btn btn-outline-secondary"
+                                id="togglePasswordBtn"
+                                aria-label="Show or hide password">
+                            Show
+                        </button>
+                    </div>
 
                     {% for error in form.password.errors %}
                         <div class="text-danger small">{{ error }}</div>
@@ -72,7 +85,7 @@
                     <input type="hidden" name="next" value="{{ next }}">
                 {% endif %}
 
-                <button type="submit" class="btn btn-gold w-100">
+                <button type="submit" id="loginSubmitBtn" class="btn btn-gold w-100">
                     Login
                 </button>
 
@@ -90,5 +103,36 @@
     </div>
 
 </section>
+
+<script>
+(function () {
+    const btn = document.getElementById("togglePasswordBtn");
+    const pwd = document.getElementById("id_password");
+    if (btn && pwd) {
+        btn.addEventListener("click", function () {
+            const isPwd = pwd.type === "password";
+            pwd.type = isPwd ? "text" : "password";
+            btn.textContent = isPwd ? "Hide" : "Show";
+        });
+    }
+
+    // Prevent mobile double-tap duplicate POSTs (which cause CSRF token mismatch after login rotation)
+    const submitBtn = document.getElementById("loginSubmitBtn");
+    const form = submitBtn ? submitBtn.closest("form") : null;
+    if (form && submitBtn) {
+        form.addEventListener("submit", function () {
+            submitBtn.disabled = true;
+            submitBtn.textContent = "Signing in...";
+        });
+    }
+
+    // Refresh stale CSRF token if user navigates back to login via browser cache
+    window.addEventListener("pageshow", function (event) {
+        if (event.persisted) {
+            window.location.reload();
+        }
+    });
+})();
+</script>
 
 {% endblock %}

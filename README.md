@@ -138,6 +138,12 @@ python manage.py test papers trends
 python manage.py runserver
 ```
 
+#### Optional: Expose Locally on a Public `https://` Link (Cloudflare Quick Tunnel)
+Make sure Docker Desktop is running, then launch both Django and a free Cloudflare `https://...trycloudflare.com` tunnel in one command:
+```powershell
+.\start_https_tunnel.ps1
+```
+
 Open **http://127.0.0.1:8000/** and explore:
 - `/search/` — F5 4-Panel Unified Search (`Hybrid + PageRank` vs `Semantic` vs `Keyword`)
 - `/library/` & `/library/resource/<id>/` — F3 Library + F6 FP-Growth "Members Who Saved This Also Saved"
